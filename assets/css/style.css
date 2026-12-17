@@ -2011,3 +2011,8 @@ ol.carte__liste li::before { content: counter(etape); position: absolute; left: 
 @media (max-width: 1000px) {
   .tableau--accueil .tableau__photo::after { background: linear-gradient(0deg, #010101 0%, rgba(1, 1, 1, 0) 30%); }
 }
+
+/* Mobile : le torchon centré dans l'écran (il débordait à droite) */
+@media (max-width: 760px) {
+  .tableau--torchon .ouverture__piece { width: 100vw; justify-self: center; margin-left: calc(-1 * var(--gouttiere)); margin-right: calc(-1 * var(--gouttiere)); }
+}
