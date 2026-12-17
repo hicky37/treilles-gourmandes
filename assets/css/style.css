@@ -2016,3 +2016,13 @@ ol.carte__liste li::before { content: counter(etape); position: absolute; left: 
 @media (max-width: 760px) {
   .tableau--torchon .ouverture__piece { width: 100vw; justify-self: center; margin-left: calc(-1 * var(--gouttiere)); margin-right: calc(-1 * var(--gouttiere)); }
 }
+
+/* ---------- Revue mobile (375 px) ---------- */
+.insecable { white-space: nowrap; }
+@media (max-width: 760px) {
+  /* la bande des univers prend la hauteur des tuiles, plus de vide dessous */
+  .univers__liste { height: auto; }
+  /* petits textes trop petits sur téléphone */
+  .placard__nom { font-size: 10.5px; }
+  .carte__infos dt { font-size: 10px; }
+}

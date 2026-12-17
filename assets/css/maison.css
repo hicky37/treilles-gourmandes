@@ -323,3 +323,7 @@
   .ferme__reperes { flex-direction: column; align-items: center; gap: 8px; }
   .ferme__reperes li + li::before { content: none; }
 }
+/* Revue mobile : moins de blanc entre les chapitres du récit */
+@media (max-width: 760px) {
+  .chapitre { padding-top: 8svh; padding-bottom: 8svh; }
+}

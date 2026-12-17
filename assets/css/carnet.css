@@ -601,3 +601,4 @@
   .c-pas__cadre img, .c-etape, .c-apercu, .c-frise__temps, .c-tirage, .c-tete__tirage, .c-fiche__photo img { transition: none; animation: none; }
   .c-lecture { display: none; }
 }
+@media (max-width: 760px) { .c-frise__temps { font-size: 10px; } }

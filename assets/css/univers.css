@@ -211,3 +211,8 @@
 }
 .produit__commander::after { content: ''; width: 18px; height: 1px; background: currentColor; transition: width .35s cubic-bezier(.22, 1, .36, 1); }
 .produit__commander:hover::after { width: 30px; }
+/* Revue mobile : le détail des produits se lit sur téléphone */
+@media (max-width: 760px) {
+  .produit__detail { font-size: 11.5px; }
+  .produit__garde { font-size: 9.5px; }
+}
