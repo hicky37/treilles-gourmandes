@@ -2000,3 +2000,6 @@ ol.carte__liste li::before { content: counter(etape); position: absolute; left: 
   .tuile__lien[href="aperitif.html"] img, .tuile:hover .tuile__lien[href="aperitif.html"] img { transition: none; object-position: 50% 40% !important; }
 }
 }
+/* La boutique : deux boutons côte à côte */
+.lb-pratique__action { display: flex; flex-wrap: wrap; gap: 12px; }
+.pied__boutique { color: var(--or) !important; }
