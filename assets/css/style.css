@@ -2003,3 +2003,11 @@ ol.carte__liste li::before { content: counter(etape); position: absolute; left: 
 /* La boutique : deux boutons côte à côte */
 .lb-pratique__action { display: flex; flex-wrap: wrap; gap: 12px; }
 .pied__boutique { color: var(--or) !important; }
+
+/* Tableau I : la tranche de foie gras, seule, sur fond noir (plus d'écrin rouge) */
+.tableau--accueil { background: #010101; }
+.tableau--accueil .tableau__photo img { object-position: 62% 50%; }
+.tableau--accueil .tableau__texte { text-shadow: 0 1px 24px rgba(0, 0, 0, .35); }
+@media (max-width: 1000px) {
+  .tableau--accueil .tableau__photo::after { background: linear-gradient(0deg, #010101 0%, rgba(1, 1, 1, 0) 30%); }
+}
