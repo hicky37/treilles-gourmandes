@@ -1,0 +1,325 @@
+/* ==========================================================================
+   Les Treilles Gourmandes — La Maison
+   Le canard au centre, l'histoire autour : un récit qui suit le défilement.
+   S'ajoute à style.css (couleurs, polices, en-tête et pied communs).
+   ========================================================================== */
+
+.page-maison { --fond-photo: #FAFAFA; }   /* exactement le fond de la photo du canard */
+
+/* ---------- 1. Ouverture ---------- */
+.m-ouverture {
+  background: var(--fond-photo);
+  display: grid; justify-items: center; text-align: center;
+  padding: clamp(56px, 7vw, 112px) var(--gouttiere) clamp(40px, 5vw, 72px);
+}
+.m-ouverture__gravure { width: clamp(96px, 8vw, 128px); height: auto; mix-blend-mode: multiply; opacity: .9; margin-bottom: 26px; }
+.m-ouverture__titre {
+  margin-top: 22px;
+  font-family: var(--f-titre); font-weight: 500;
+  font-size: clamp(3.2rem, 8vw, 8.4rem); line-height: .95; letter-spacing: -.02em;
+}
+.m-ouverture__titre em { font-style: italic; font-weight: 400; color: var(--rouge); }
+.m-ouverture__chapeau {
+  margin-top: 28px; max-width: 34em;
+  font-family: var(--f-titre); font-size: clamp(1.2rem, 1.6vw, 1.55rem); line-height: 1.5; color: var(--gris);
+}
+.m-ouverture__suite {
+  margin-top: 40px; display: grid; justify-items: center; gap: 10px;
+  font-size: 11.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase;
+}
+.m-ouverture__suite svg { width: 22px; height: 22px; color: var(--or); }
+@media (prefers-reduced-motion: no-preference) {
+  .m-ouverture__suite svg { animation: descend 2.4s var(--douce) infinite; }
+}
+@keyframes descend { 0%, 100% { transform: translateY(-3px); opacity: .5; } 50% { transform: translateY(5px); opacity: 1; } }
+
+/* ---------- 2. Le récit ---------- */
+.recit {
+  --haut: 70px;                                   /* en-tête resserré */
+  --vue: calc(100svh - var(--haut));
+  --rang: 84px;                                   /* ligne du titre de la planche */
+  --fil: 66px;                                    /* ligne de la frise */
+  --canard-h: calc(var(--vue) - var(--rang) - var(--fil) - 16px);
+  --canard-l: min(calc(var(--canard-h) * .7547), 34vw);
+  --debord: clamp(36px, 6vw, 110px);              /* les repères sortent du cadre du canard */
+  position: relative;
+  background: var(--fond-photo);
+}
+
+/* La scène reste en place pendant que les chapitres défilent par-dessus */
+.recit__scene {
+  position: sticky; top: var(--haut); z-index: 0;
+  height: var(--vue); overflow: hidden; isolation: isolate;
+  display: grid; grid-template-rows: var(--rang) minmax(0, 1fr) var(--fil);
+  justify-items: center; align-items: center;
+}
+
+/* Le grand chiffre derrière le canard : 1986, puis I, II, III, IV */
+.recit__fond {
+  position: absolute; left: 50%; top: 50%; z-index: -1;
+  transform: translate(-50%, -54%);
+  font-family: var(--f-titre); font-weight: 500; font-variant-numeric: lining-nums;
+  font-size: clamp(9rem, 27vw, 30rem); line-height: 1; letter-spacing: -.02em; white-space: nowrap;
+  color: rgba(201, 158, 101, .1);
+  -webkit-text-stroke: 1px rgba(201, 158, 101, .55);
+  transition: opacity .32s var(--douce), transform .9s var(--douce);
+}
+.recit__fond.is-change { opacity: 0; transform: translate(-50%, -50%); }
+.recit__fond.is-vide { opacity: 0; }
+
+.recit__entete {
+  grid-row: 1; align-self: end; text-align: center;
+  display: grid; gap: 6px;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .6s var(--douce), transform .8s var(--douce);
+}
+.recit__entete-sur { font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--rouge); }
+.recit__entete-titre { font-family: var(--f-titre); font-weight: 500; font-size: clamp(1.6rem, 2.3vw, 2.3rem); line-height: 1.05; }
+.recit__entete-titre em { font-style: italic; font-weight: 400; color: var(--rouge); }
+.recit__scene.is-planche .recit__entete { opacity: 1; transform: none; }
+
+.recit__canard {
+  grid-row: 2; position: relative;
+  width: var(--canard-l); aspect-ratio: 1132 / 1500;
+}
+.recit__canard img {
+  width: 100%; height: 100%;
+  mix-blend-mode: multiply;                       /* le fond blanc de la photo disparaît, le chiffre passe dessous */
+  transform: translateX(calc(var(--penche, 0) * 10px)) rotate(calc(var(--penche, 0) * .8deg));
+  transition: transform 1.6s var(--douce);
+}
+.recit__scene.is-planche .recit__canard img { transform: scale(1.03); }
+
+/* La planche : chaque morceau relié à ce que l'atelier en fait */
+.planche { position: absolute; inset: 0; }
+.repere { position: absolute; top: var(--y); left: 0; width: 100%; height: 0; }
+.repere__point {
+  position: absolute; left: var(--x); top: 0;
+  width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+  background: var(--rouge); box-shadow: 0 0 0 5px rgba(227, 0, 27, .14);
+  transform: scale(0); transition: transform .5s var(--douce);
+}
+.repere__trait { position: absolute; top: 0; height: 1px; background: var(--or); transform: scaleX(0); transition: transform .9s var(--ample); }
+.repere--gauche .repere__trait { right: calc(100% - var(--x)); width: calc(var(--x) + var(--debord)); transform-origin: right; }
+.repere--droite .repere__trait { left: var(--x); width: calc(100% - var(--x) + var(--debord)); transform-origin: left; }
+.repere__texte {
+  position: absolute; top: 0; width: max-content; max-width: 17.5rem;
+  display: grid; gap: 4px;
+  opacity: 0; transition: opacity .6s var(--douce), translate .8s var(--douce);
+}
+.repere--gauche .repere__texte { right: calc(100% + var(--debord) + 16px); text-align: right; transform: translateY(-50%); translate: 8px 0; }
+.repere--droite .repere__texte { left: calc(100% + var(--debord) + 16px); transform: translateY(-50%); translate: -8px 0; }
+.repere__texte strong { font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+.repere__texte em { font-family: var(--f-titre); font-size: 1.15rem; line-height: 1.25; color: var(--gris); text-wrap: balance; }
+.is-planche .repere__point { transform: scale(1); }
+.is-planche .repere__trait { transform: scaleX(1); }
+.is-planche .repere__texte { opacity: 1; translate: 0 0; }
+/* l'un après l'autre */
+.is-planche .repere:nth-child(2) > * { transition-delay: .12s; }
+.is-planche .repere:nth-child(3) > * { transition-delay: .24s; }
+.is-planche .repere:nth-child(4) > * { transition-delay: .36s; }
+.is-planche .repere:nth-child(5) > * { transition-delay: .48s; }
+.is-planche .repere:nth-child(6) > * { transition-delay: .6s; }
+
+/* La frise : de 1986 à aujourd'hui */
+.recit__fil {
+  grid-row: 3; align-self: start;
+  display: flex; align-items: flex-start;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #8C8C8C;
+}
+.recit__fil li { position: relative; display: grid; justify-items: center; gap: 12px; width: clamp(86px, 8.4vw, 124px); text-align: center; transition: color .5s; }
+.recit__fil li::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%;
+  border: 1px solid #BDBDBD; background: var(--fond-photo);
+  transition: background-color .5s, border-color .5s, transform .5s var(--douce);
+}
+.recit__fil li + li::after {
+  content: ''; position: absolute; top: 3px; right: calc(50% + 10px); width: calc(100% - 20px); height: 1px;
+  background: linear-gradient(90deg, var(--or) 50%, #DADADA 50%) right / 200% 100% no-repeat;
+  transition: background-position .9s var(--ample);
+}
+.recit__fil li.is-passe, .recit__fil li.is-actif { color: var(--encre); }
+.recit__fil li.is-passe::before, .recit__fil li.is-actif::before { background: var(--or); border-color: var(--or); }
+.recit__fil li.is-actif::before { transform: scale(1.5); }
+.recit__fil li.is-passe::after, .recit__fil li.is-actif::after { background-position: left; }
+
+/* Les chapitres défilent par-dessus la scène */
+.recit__chapitres { position: relative; z-index: 1; margin-top: calc(-1 * var(--vue)); }
+.chapitre {
+  --c: 0;                                         /* -1 sous le milieu de l'écran, 1 au-dessus */
+  min-height: var(--vue);
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--canard-l) minmax(0, 1fr);
+  column-gap: clamp(28px, 3.6vw, 72px); align-items: center;
+  padding: calc(var(--rang) * .6) var(--gouttiere) var(--fil);
+}
+.chapitre--planche { min-height: calc(var(--vue) * 1.35); }
+.chapitre--gauche .chapitre__photo, .chapitre--droite .chapitre__texte, .chapitre--prologue .chapitre__texte { grid-column: 1; grid-row: 1; justify-self: end; }
+.chapitre--gauche .chapitre__texte, .chapitre--droite .chapitre__photo, .chapitre--prologue .chapitre__faits { grid-column: 3; grid-row: 1; justify-self: start; }
+.chapitre__note { grid-column: 2; grid-row: 1; align-self: end; justify-self: center; margin-bottom: 9%; }
+
+.chapitre__texte { max-width: 25rem; }
+.chapitre--droite .chapitre__texte, .chapitre--prologue .chapitre__texte { text-align: right; }
+.chapitre__num { font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--rouge); }
+.chapitre__titre {
+  margin-top: 16px;
+  font-family: var(--f-titre); font-weight: 500;
+  font-size: clamp(2rem, 3.1vw, 3.3rem); line-height: 1.02; letter-spacing: -.01em; text-wrap: balance;
+}
+.chapitre__titre em { display: block; font-style: italic; font-weight: 400; }
+.chapitre__recit { margin-top: 20px; font-family: var(--f-titre); font-size: clamp(1.15rem, 1.35vw, 1.35rem); line-height: 1.55; color: #4A4A4A; }
+
+.chapitre__photo {
+  position: relative; overflow: hidden;
+  width: min(100%, 24rem); aspect-ratio: 4 / 5;
+  box-shadow: 0 30px 60px -34px rgba(33, 41, 52, .45);
+}
+.chapitre__photo img { width: 100%; height: 100%; object-fit: cover; }
+.chapitre[data-chapitre="2"] .chapitre__photo img { object-position: 62% 50%; }
+.chapitre[data-chapitre="4"] .chapitre__photo img { object-position: 80% 50%; }
+
+.chapitre__faits { display: grid; gap: 18px; }
+.chapitre__faits li { font-family: var(--f-titre); font-size: clamp(1.3rem, 1.6vw, 1.6rem); line-height: 1.2; }
+.chapitre__faits span { display: block; margin-bottom: 4px; font-family: var(--f-texte); font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gris); }
+
+/* La petite histoire qui flotte sur le canard */
+.chapitre__note {
+  max-width: 15.5rem; padding: 14px 18px 12px;
+  background: rgba(255, 255, 255, .94); border-top: 2px solid var(--or);
+  box-shadow: 0 18px 40px -22px rgba(33, 41, 52, .4);
+  font-family: var(--f-titre); font-style: italic; font-size: 1.08rem; line-height: 1.35; text-align: center; text-wrap: balance;
+}
+.chapitre__note strong { display: block; margin-bottom: 4px; font-family: var(--f-texte); font-style: normal; font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--rouge); }
+
+/* la planche, en texte : lue par les lecteurs d'écran sur grand écran, affichée sur mobile */
+.chapitre__canard, .planche-liste { display: none; }
+.chapitre--planche > :not(.chapitre__canard):not(.planche-liste) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); }
+.chapitre--planche .planche-liste { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); }
+
+/* Mouvement : seulement si le visiteur l'accepte, et seulement quand le script est là */
+@media (prefers-reduced-motion: no-preference) {
+  .js .chapitre__texte, .js .chapitre__faits {
+    opacity: 0; translate: 0 calc(var(--c) * 36px + 18px);
+    transition: opacity .8s var(--douce), translate .25s linear;
+  }
+  .js .chapitre__photo {
+    clip-path: inset(0 0 0 100%);
+    translate: 0 calc(var(--c) * -60px);
+    transition: clip-path 1.1s var(--ample), translate .25s linear;
+  }
+  .js .chapitre--droite .chapitre__photo { clip-path: inset(0 100% 0 0); }
+  .js .chapitre__photo img { scale: 1.12; transition: scale 1.8s var(--douce); }
+  .js .chapitre__note { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--douce) .35s, transform .9s var(--douce) .35s; }
+
+  .js .chapitre.is-actif .chapitre__texte, .js .chapitre.is-actif .chapitre__faits { opacity: 1; translate: 0 calc(var(--c) * 36px); }
+  .js .chapitre.is-actif .chapitre__photo { clip-path: inset(0); }
+  .js .chapitre.is-actif .chapitre__photo img { scale: 1; }
+  .js .chapitre.is-actif .chapitre__note { opacity: 1; transform: none; animation: flotte 6s ease-in-out 1.2s infinite; }
+}
+@keyframes flotte { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+
+/* ---------- 3. Les règles du foie gras ---------- */
+.regles {
+  background: var(--encre); color: var(--blanc);
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(40px, 7vw, 128px);
+  padding: var(--section-y) var(--gouttiere);
+}
+.regles__tete { position: sticky; top: 110px; align-self: start; }
+.regles__titre {
+  margin-top: 18px;
+  font-family: var(--f-titre); font-weight: 500;
+  font-size: clamp(2.6rem, 4.6vw, 4.8rem); line-height: 1; letter-spacing: -.012em;
+}
+.regles__titre em { display: block; font-style: italic; font-weight: 400; color: var(--or); }
+.regles__intro { margin-top: 26px; max-width: 26em; font-family: var(--f-titre); font-size: clamp(1.15rem, 1.4vw, 1.4rem); line-height: 1.5; color: rgba(255, 255, 255, .74); }
+.regles__liste { border-top: 1px solid rgba(255, 255, 255, .16); }
+.regle {
+  display: grid; grid-template-columns: clamp(48px, 5vw, 76px) minmax(0, 1fr); column-gap: 18px;
+  padding: clamp(26px, 2.8vw, 40px) 0; border-bottom: 1px solid rgba(255, 255, 255, .16);
+}
+.regle__num { grid-row: 1 / span 2; font-family: var(--f-titre); font-style: italic; font-size: clamp(1.6rem, 2.2vw, 2.2rem); line-height: 1; color: var(--or); }
+.regle__titre { font-family: var(--f-titre); font-weight: 500; font-size: clamp(1.5rem, 2vw, 2rem); line-height: 1.1; }
+.regle__texte { margin-top: 12px; max-width: 40em; font-size: 16px; line-height: 1.75; color: rgba(255, 255, 255, .76); }
+.regle__texte strong { font-weight: 600; color: var(--blanc); }
+
+/* ---------- 4. La ferme ---------- */
+.maison--page .maison__titre em { display: block; }
+
+/* ---------- Tablette et mobile ---------- */
+@media (max-width: 1180px) {
+  .recit { --haut: 64px; --debord: clamp(28px, 4vw, 60px); }
+  .repere__texte { max-width: 11rem; }
+}
+@media (max-width: 900px) {
+  /* le canard devient un filigrane, les chapitres se lisent l'un sous l'autre */
+  .recit { --rang: 0px; --fil: 0px; --canard-l: min(78vw, calc((var(--vue) - 40px) * .7547)); }
+  .recit__entete, .recit__fil, .planche { display: none; }
+  .recit__canard { opacity: .1; }
+  .recit__fond { font-size: 46vw; }
+  .chapitre { display: block; min-height: 0; padding: 14svh var(--gouttiere); }
+  .chapitre__photo { width: 100%; max-width: 30rem; margin: 0 auto 30px; aspect-ratio: 4 / 3; }
+  .chapitre__texte, .chapitre--droite .chapitre__texte, .chapitre--prologue .chapitre__texte { max-width: 32rem; margin: 0 auto; text-align: left; }
+  .chapitre__faits { max-width: 32rem; margin: 30px auto 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .chapitre__faits li { font-size: 1.15rem; }
+  .chapitre__note { max-width: 32rem; margin: 24px auto 0; text-align: left; }
+  .chapitre--planche { min-height: 0; }
+  .chapitre--planche > :not(.chapitre__canard):not(.planche-liste),
+  .chapitre--planche .planche-liste { position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; }
+  .chapitre__canard { display: block; width: min(64vw, 22rem); margin: 30px auto 10px; mix-blend-mode: multiply; }
+  .chapitre--planche .planche-liste { display: grid; gap: 14px; max-width: 32rem; margin: 0 auto; }
+  .planche-liste li { padding-top: 14px; border-top: 1px solid var(--ligne); }
+  .planche-liste strong { display: block; font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+  .planche-liste em { font-family: var(--f-titre); font-size: 1.15rem; color: var(--gris); }
+
+  .regles { grid-template-columns: 1fr; }
+  .regles__tete { position: static; }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .js .chapitre__texte, .js .chapitre__faits { translate: 0 18px; }
+  .js .chapitre.is-actif .chapitre__texte, .js .chapitre.is-actif .chapitre__faits { translate: 0 0; }
+  .js .chapitre__photo { translate: none; }
+}
+@media (max-width: 560px) {
+  .chapitre__faits { grid-template-columns: 1fr; }
+  .regle { grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; }
+}
+
+/* ---------- Aujourd'hui : la ferme, en quelques lignes ----------
+   Plus de grande image : un croquis de la ferme en vignette, à côté du texte,
+   et les repères en une ligne discrète. */
+.ferme { padding-top: clamp(56px, 6vw, 96px); padding-bottom: clamp(56px, 6vw, 96px); }
+.ferme__corps {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 400px);
+  gap: clamp(32px, 6vw, 110px); align-items: center;
+  max-width: 1080px; margin: 0 auto;
+}
+.ferme__texte { display: grid; justify-items: start; gap: 18px; }
+.ferme__titre {
+  font-family: var(--f-titre); font-weight: 500;
+  font-size: clamp(2.2rem, 3.6vw, 3.6rem); line-height: 1; letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.ferme__titre em { font-style: italic; font-weight: 400; color: var(--rouge); }
+.ferme__intro { font-family: var(--f-titre); font-size: clamp(1.15rem, 1.3vw, 1.3rem); line-height: 1.5; color: var(--encre); max-width: 44ch; }
+.ferme__croquis { display: block; max-width: none; padding: 0; margin: 0; }
+.ferme__croquis img {
+  width: 100%; height: auto; mix-blend-mode: multiply; opacity: .9;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(0deg, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(0deg, transparent, #000 18%, #000 82%, transparent);
+          mask-composite: intersect;
+}
+.ferme__reperes {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 0;
+  max-width: 1080px; margin: clamp(40px, 4.6vw, 64px) auto 0; padding-top: 22px;
+  border-top: 1px solid var(--ligne);
+  font-size: 10.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gris);
+}
+.ferme__reperes li + li::before { content: '·'; margin: 0 14px; color: var(--or); }
+
+@media (max-width: 760px) {
+  .ferme__corps { grid-template-columns: 1fr; gap: 28px; }
+  .ferme__croquis { width: min(80vw, 360px); justify-self: center; order: -1; }
+  .ferme__reperes { flex-direction: column; align-items: center; gap: 8px; }
+  .ferme__reperes li + li::before { content: none; }
+}

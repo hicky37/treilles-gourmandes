@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Les Treilles Gourmandes — Pages univers
+   Le Foie Gras · L'Apéritif · À cuisiner · À offrir (générées par outils/univers/build_univers.py)
+   Le cadre (bandeau, en-tête, pied) et les sections déplacées de l'accueil restent dans style.css.
+   ========================================================================== */
+
+/* ---------- Fil d'Ariane ---------- */
+.fil { padding: 22px var(--gouttiere) 0; }
+.fil ol { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gris); }
+.fil li + li::before { content: '/'; margin-right: 10px; color: #B9B9B9; }
+.fil a { transition: color .3s; }
+.fil a:hover { color: var(--rouge); }
+.fil [aria-current] { color: var(--encre); }
+
+/* ---------- Tête d'univers : le texte, la photo ---------- */
+.ut {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-items: center;
+  gap: clamp(32px, 5vw, 96px);
+  padding: clamp(28px, 3.4vw, 56px) var(--gouttiere) clamp(56px, 6vw, 104px);
+}
+.ut__texte { padding-left: clamp(0px, 4vw, 88px); max-width: 680px; }
+.ut__titre {
+  margin-top: 18px;
+  font-family: var(--f-titre); font-weight: 500;
+  font-size: clamp(3.4rem, 7.2vw, 7.6rem); line-height: .94; letter-spacing: -.022em;
+}
+.ut__chapo {
+  margin-top: 28px; max-width: 30ch;
+  font-family: var(--f-titre); font-style: italic; font-size: clamp(1.4rem, 1.9vw, 1.8rem); line-height: 1.32;
+}
+.ut__corps { margin-top: 18px; max-width: 54ch; font-size: 16px; line-height: 1.75; color: var(--gris); }
+.ut__corps a { color: var(--encre); white-space: nowrap; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+.ut__rayons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+.ut__rayons a {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 3px 18px 0;
+  border: 1px solid var(--ligne);
+  font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  transition: border-color .35s var(--douce), background-color .35s var(--douce), color .35s var(--douce);
+}
+.ut__rayons a:hover { border-color: var(--encre); background: var(--encre); color: var(--blanc); }
+.ut__rayons span { margin-top: -3px; font-family: var(--f-titre); font-weight: 600; font-size: 1.05rem; letter-spacing: 0; color: var(--rouge); }
+.ut__rayons a:hover span { color: var(--or); }
+.ut__photo { aspect-ratio: 4 / 5; max-height: calc(100vh - 150px); width: 100%; overflow: hidden; background: #EFE7DC; justify-self: end; }
+.ut__photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Les rayons : un titre qui tient, une vitrine qui défile ---------- */
+.pieces { padding: 0 var(--gouttiere) clamp(40px, 5vw, 80px); }
+.rayon {
+  display: grid; grid-template-columns: minmax(190px, 250px) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 64px);
+  max-width: 1640px; margin: 0 auto;
+  padding: clamp(40px, 4.6vw, 76px) 0;
+  border-top: 1px solid var(--ligne);
+}
+.rayon__tete { position: sticky; top: 112px; align-self: start; }
+.rayon__num { font-family: var(--f-titre); font-size: 1.15rem; color: var(--or); }
+.rayon__titre { margin-top: 6px; font-family: var(--f-titre); font-weight: 500; font-size: clamp(2rem, 2.7vw, 2.9rem); line-height: 1.04; text-wrap: balance; }
+.rayon__texte { margin-top: 14px; font-size: 15px; line-height: 1.65; color: var(--gris); }
+.rayon__compte { margin-top: 18px; font-size: 10.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.rayon__compte::before { content: ''; display: inline-block; width: 22px; height: 1px; margin: 0 10px 3px 0; background: var(--or); vertical-align: middle; }
+
+.rayon__grille { display: grid; gap: clamp(36px, 3.4vw, 56px) clamp(14px, 1.6vw, 28px); }
+.rayon__grille--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rayon__grille--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rayon__grille--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.rayon--large { grid-template-columns: minmax(0, 1fr); }
+.rayon--large .rayon__tete { position: static; max-width: 640px; }
+
+/* ---------- La fiche produit ---------- */
+.produit { position: relative; text-align: center; scroll-margin-top: 130px; }
+.produit__visuel { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: #EFE7DC; }
+.produit__visuel img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--douce); }
+@media (hover: hover) { .produit:hover .produit__visuel img { transform: scale(1.035); } }
+.produit__garde {
+  position: absolute; top: 12px; left: 12px;
+  padding: 6px 9px 4px; background: rgba(255, 255, 255, .92);
+  font-size: 9.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; line-height: 1.3;
+}
+.produit__nom { margin-top: 20px; padding: 0 6px; font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; line-height: 1.5; }
+.produit__precision { margin-top: 4px; padding: 0 6px; font-family: var(--f-titre); font-style: italic; font-size: 1.17rem; line-height: 1.3; color: var(--gris); }
+.produit__detail { margin-top: 10px; padding: 0 6px; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; line-height: 1.5; color: var(--gris); }
+.produit__prix { margin-top: 9px; font-family: var(--f-titre); font-weight: 600; font-size: 1.36rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.produit__prix span { margin-right: .15em; font-weight: 400; font-style: italic; font-size: 1.08rem; color: var(--gris); }
+/* arrivée depuis un lien du menu ou de l'accueil : la fiche se signale */
+.produit:target .produit__visuel, .phare:target .phare__photo { outline: 1px solid var(--or); outline-offset: 7px; }
+
+/* ---------- Tuile éditoriale glissée dans la vitrine ---------- */
+.tuile-ed > a, .tuile-ed > div {
+  position: relative; display: block; height: 100%; min-height: 380px; overflow: hidden;
+  background: var(--encre); color: var(--blanc);
+}
+.tuile-ed img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--douce); }
+@media (hover: hover) { .tuile-ed > a:hover img { transform: scale(1.03); } }
+.tuile-ed > a::after, .tuile-ed > div::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(26, 32, 41, 0) 28%, rgba(26, 32, 41, .82) 100%);
+}
+.tuile-ed__texte { position: absolute; z-index: 1; left: clamp(20px, 2vw, 32px); right: clamp(20px, 2vw, 32px); bottom: clamp(22px, 2.2vw, 34px); display: grid; gap: 10px; }
+.tuile-ed__titre { font-family: var(--f-titre); font-weight: 500; font-size: clamp(1.9rem, 2.4vw, 2.6rem); line-height: 1.04; }
+.tuile-ed__ligne { max-width: 42ch; font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, .88); }
+.tuile-ed__appel { margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--or); }
+.tuile-ed--large { grid-column: span 2; }
+.tuile-ed > a:focus-visible { outline-color: var(--or); }
+
+/* ---------- À offrir : les deux coffrets en ligne ---------- */
+.phares {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 40px);
+  max-width: calc(1640px + 2 * var(--gouttiere)); margin: 0 auto;
+  padding: 0 var(--gouttiere) clamp(48px, 6vw, 96px);
+}
+.phare { display: grid; grid-template-rows: auto 1fr; background: #F4EEE5; scroll-margin-top: 130px; }
+.phare__photo { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
+.phare__photo img { width: 100%; height: 100%; object-fit: cover; }
+.phare__texte { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px 24px; padding: clamp(22px, 2.6vw, 40px); }
+.phare__nom { grid-column: 1; font-family: var(--f-titre); font-weight: 500; font-size: clamp(1.7rem, 2.4vw, 2.5rem); line-height: 1.04; }
+.phare__ligne { grid-column: 1; font-family: var(--f-titre); font-style: italic; font-size: 1.2rem; line-height: 1.35; color: var(--gris); }
+.phare__detail { grid-column: 1; margin-top: 8px; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gris); }
+.phare__prix { grid-column: 2; grid-row: 1 / span 3; font-family: var(--f-titre); font-weight: 600; font-size: clamp(1.8rem, 2.4vw, 2.4rem); line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* ---------- Les autres univers ---------- */
+.autres { padding: var(--section-y) var(--gouttiere); background: #F4EEE5; }
+.autres__titre { text-align: center; font-family: var(--f-titre); font-weight: 500; font-size: clamp(2rem, 3.4vw, 3.4rem); line-height: 1.05; }
+.autres__titre em { color: var(--rouge); }
+.autres__liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); max-width: 1320px; margin: clamp(32px, 4vw, 60px) auto 0; }
+.autres__liste a { display: block; }
+.autres__photo { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #E9E1D5; }
+.autres__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--douce); }
+@media (hover: hover) { .autres__liste a:hover img { transform: scale(1.03); } }
+.autres__nom { display: block; margin-top: 18px; font-family: var(--f-titre); font-weight: 500; font-size: clamp(1.7rem, 2.3vw, 2.3rem); line-height: 1.05; }
+.autres__ligne { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: var(--gris); }
+
+/* ==========================================================================
+   Adaptations
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .rayon { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .rayon__tete { position: static; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 18px; max-width: 760px; }
+  .rayon__num { grid-row: 1; }
+  .rayon__titre, .rayon__texte, .rayon__compte { grid-column: 2; }
+  .rayon__titre { margin-top: 0; }
+  .rayon__grille--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .ut { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 18px; }
+  .ut__photo { order: -1; aspect-ratio: 4 / 3; max-height: none; }
+  .ut__texte { padding-left: 0; }
+  .ut__chapo { margin-top: 20px; }
+  .rayon__grille--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phares { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .rayon__grille--3, .rayon__grille--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rayon__grille { row-gap: 36px; }
+  .produit__garde { top: 8px; left: 8px; padding: 5px 7px 3px; font-size: 8.5px; letter-spacing: .14em; }
+  .produit__nom { margin-top: 14px; padding: 0; font-size: 11.5px; letter-spacing: .1em; }
+  .produit__precision { padding: 0; font-size: 1.06rem; }
+  .produit__detail { padding: 0; font-size: 9.5px; letter-spacing: .1em; }
+  .produit__prix { font-size: 1.24rem; }
+  .tuile-ed > a, .tuile-ed > div { min-height: 300px; }
+  .ut__rayons a { padding: 3px 14px 0; letter-spacing: .12em; }
+  .autres__liste {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-right: calc(-1 * var(--gouttiere)); padding-right: var(--gouttiere);
+  }
+  .autres__liste::-webkit-scrollbar { display: none; }
+  .autres__liste li { scroll-snap-align: start; }
+  .phare__texte { grid-template-columns: minmax(0, 1fr); }
+  .phare__prix { grid-column: 1; grid-row: auto; margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .produit__visuel img, .tuile-ed img, .autres__photo img { transition: none; }
+}
+
+/* ==========================================================================
+   Tête d'univers, version écrin : le texte sur un panneau crème, la photo
+   pleine hauteur jusqu'au bord droit. Survol : un zoom à peine perceptible.
+   ========================================================================== */
+.fil { padding-bottom: 18px; }
+.ut {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: stretch;
+  gap: 0; padding: 0;
+  min-height: clamp(560px, calc(100svh - 190px), 860px);
+  background: #F4EEE5;
+}
+.ut__texte {
+  align-self: center; max-width: none;
+  padding: clamp(48px, 6vw, 104px) clamp(32px, 5.4vw, 104px) clamp(48px, 6vw, 104px) max(var(--gouttiere), clamp(32px, 7vw, 132px));
+}
+.ut__texte > * { max-width: 560px; }
+.ut__corps { padding-top: 18px; border-top: 1px solid rgba(201, 158, 101, .55); max-width: 52ch; }
+.ut__rayons a { background: rgba(255, 255, 255, .55); border-color: rgba(33, 41, 52, .18); }
+.ut__photo { aspect-ratio: auto; height: 100%; max-height: none; justify-self: stretch; margin: 0; position: relative; }
+.ut__photo img { position: absolute; inset: 0; transform: scale(1.001); transition: transform 1.8s cubic-bezier(.22, 1, .36, 1); }
+.ut__photo:hover img { transform: scale(1.025); }
+@media (prefers-reduced-motion: reduce) { .ut__photo img, .ut__photo:hover img { transition: none; transform: none; } }
+@media (max-width: 900px) {
+  .ut { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .ut__photo { order: -1; height: auto; aspect-ratio: 4 / 3; }
+  .ut__texte { padding: 36px var(--gouttiere) 48px; }
+}
+/* « À partager » dans « Les autres univers » : même descente le long de la table */
+.autres__liste a[href="aperitif.html"] img { object-position: 50% 10%; transition: object-position 11s cubic-bezier(.37, 0, .63, 1), transform 1.2s var(--douce); }
+@media (hover: hover) { .autres__liste a[href="aperitif.html"]:hover img { object-position: 50% 60%; transform: scale(1.015); } }
+@media (prefers-reduced-motion: reduce) { .autres__liste a[href="aperitif.html"] img { transition: none; } }

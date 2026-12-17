@@ -1,0 +1,580 @@
+[
+ {
+  "id": "foie-gras-entier-fleur-de-sel",
+  "nom": "Foie gras de canard entier",
+  "precision": "à la fleur de sel",
+  "etiquette": "Signature",
+  "defaut": 2,
+  "image_exposition": "fleur-de-sel-bocal-servi",
+  "designation": "Foie gras de canard entier à la fleur de sel",
+  "conditionnement": "Verrine weck",
+  "dlc": "2 ans",
+  "description": "Le foie gras de canard entier en conserve est un produit d’exception, symbole de la gastronomie française. Élaboré à partir d’un ou plusieurs lobes entiers de foie gras de canard, simplement assaisonnés (généralement sel et poivre), il est ensuite mis en bocal puis stérilisé afin d’assurer sa conservation longue durée.\nAvec le temps, le foie gras gagne en finesse et en maturité aromatique.\nWeck 50g : portion individuelle – prix/kg : 162.00€\nBocal 90g : idéal pour 2 personnes – prix 158,89€\nBocal 125g : idéal pour 2/3 personnes – prix/kg : 151.20€\nBocal 180g : idéal pour 3/4 personnes – prix/kg : 138.33€\nBocal 315g : idéal pour 6 personnes – prix/kg : 133.02€",
+  "ingredients": "Foie gras de canard 96%, alcool, Fleur de sel 0,7%, sel, poivre, sucre",
+  "valeurs_nutritionnelles": "Energie (kJ) : 2392\nEnergie (Kcal) : 581\nMatières grasses : 61,00\nDont a.g. sat : 27,00\nGlucides : 1,80\nDont sucres : 1,40\nProtéines : 5,80\nSel : 1,80",
+  "conservation": "Température ambiante",
+  "conseil": "Mettre au réfrigérateur quelques heures ou quelques jours avant de déguster.\n\nS’accompagne de confiture de figue ou d’un confit d’oignons, de chutney de figues et de mangues, ce qui rajoutera\nune petite touche de sucré en bouche.\nPour le vin, un Coteaux du Layon ou d’Aubance ..",
+  "variantes": [
+   {
+    "ref": 111037,
+    "taille": "50 g",
+    "precision": "verrine Weck, portion individuelle",
+    "prix": "8,10 €",
+    "prix_barre": null,
+    "prix_kg": "162,00 €",
+    "image": "ltg-111037",
+    "format": "Verrine Weck · 50 g"
+   },
+   {
+    "ref": 111045,
+    "taille": "90 g",
+    "precision": "en bocal, pour 2 personnes",
+    "prix": "14,30 €",
+    "prix_barre": null,
+    "prix_kg": "158,89 €",
+    "image": "ltg-111045",
+    "format": "Bocal · 90 g"
+   },
+   {
+    "ref": 111044,
+    "taille": "125 g",
+    "precision": "bocal Le Parfait, pour 2 à 3 personnes",
+    "prix": "18,90 €",
+    "prix_barre": null,
+    "prix_kg": "151,20 €",
+    "image": "ltg-111044",
+    "format": "Bocal Le Parfait · 125 g"
+   },
+   {
+    "ref": 111026,
+    "taille": "180 g",
+    "precision": "en bocal, pour 3 à 4 personnes",
+    "prix": "24,90 €",
+    "prix_barre": null,
+    "prix_kg": "138,33 €",
+    "image": "ltg-111026",
+    "format": "Bocal Le Parfait · 180 g"
+   },
+   {
+    "ref": 111034,
+    "taille": "315 g",
+    "precision": "en bocal, pour 6 personnes",
+    "prix": "41,90 €",
+    "prix_barre": null,
+    "prix_kg": "133,02 €",
+    "image": "ltg-111034",
+    "format": "Bocal Le Parfait · 315 g"
+   }
+  ]
+ },
+ {
+  "id": "foie-gras-mi-cuit-torchon",
+  "nom": "Foie gras de canard entier",
+  "precision": "mi-cuit, au torchon",
+  "etiquette": "Fait main",
+  "defaut": 0,
+  "image_exposition": null,
+  "designation": "Foie gras de canard entier mi-cuit au torchon poids fixe",
+  "conditionnement": "Sous-vide",
+  "dlc": "30 jours",
+  "description": "Un foie gras de canard entier mi-cuit au torchon est cuit dans un bouillon délicatement parfumé pour plus d’onctuosité et de goût, un grand classique prêt à être déguster. Parfait pour vos tables de fêtes en entrée, sur des toasts .",
+  "ingredients": "Foie gras de canard 96%, eau, porto blanc, sel, bouillon de poule (sel, arômes, sirop de glucose, poudre de lactosérum, graisse de poule (6%), épices (CELERI et LAIT)), gélatine de bœuf, poivre blanc, sucre, antioxydant : ascorbate de sodium, conservateur : nitrite de sodium.",
+  "valeurs_nutritionnelles": "Energie (kJ) : 2042\nEnergie (Kcal) : 496\nMatières grasses : 52,00\nDont a.g. sat : 23,00\nGlucides : 1,70\nDont sucres : 1.40\nProtéines : 5.30\nSel : 1,80",
+  "conservation": "Frais (à conserver entre 0 et +4°C)",
+  "conseil": "Idéal pour une entrée, un apéritif\n\nDélicieux à accompagner avec un bon pain et le confit d’oignons, un chutney de figues ou de mangue, une confiture…",
+  "variantes": [
+   {
+    "ref": 121058,
+    "taille": "250 g",
+    "precision": "mi-cuit au torchon, 250 g",
+    "prix": "35,50 €",
+    "prix_barre": null,
+    "prix_kg": "141,90 €",
+    "image": "ltg-121060",
+    "format": "Sous vide · 250 g"
+   },
+   {
+    "ref": 121060,
+    "taille": "400 g",
+    "precision": "mi-cuit au torchon, 400 g",
+    "prix": "56,75 €",
+    "prix_barre": null,
+    "prix_kg": "141,90 €",
+    "image": "ltg-121060",
+    "format": "Sous vide · 400 g"
+   }
+  ]
+ },
+ {
+  "id": "foie-gras-mi-cuit-terrine",
+  "nom": "Foie gras de canard entier",
+  "precision": "mi-cuit, en terrine operculée",
+  "etiquette": null,
+  "defaut": 0,
+  "image_exposition": "ltg-121069-121077-2",
+  "designation": "Foie gras de canard entier mi-cuit à la fleur de sel en terrine operculée",
+  "conditionnement": "Terrine operculée",
+  "dlc": "2 mois",
+  "description": "Un foie gras de canard entier avec une texture fondante, une saveur tout en douceur. Une fois démoulée, la terrine operculée est prête à être tranchée et à être dégustée.\nTerrine operculée 330g : pour 6/8 personnes\nTerrine operculée 500g : pour 8/10 personnes",
+  "ingredients": "Foie gras de canard 96%, alcool, fleur de sel 0,5%, sucre, antioxydant : ascorbate de sodium, poivre blanc, conservateur : nitrite de sodium.",
+  "valeurs_nutritionnelles": "Energie (kJ) : 2382\nEnergie (Kcal) : 578\nMatières grasses : 61.00\nDont a.g. sat : 27.00\nGlucides : 1.7\nDont sucres : 1.30\nProtéines : 5.70\nSel : 1,60",
+  "conservation": "Frais (à conserver entre 0 et +4°C)",
+  "conseil": "A sortir du réfrigérateur 10 à 15 minutes avant de servir pour faciliter le tranchage au dernier moment.\nS’accompagne de confiture de figue ou d’un confit d’oignons, de chutney de figues ou de mangues.",
+  "variantes": [
+   {
+    "ref": 121069,
+    "taille": "330 g",
+    "precision": "terrine operculée, pour 6 à 8 personnes",
+    "prix": "36,30 €",
+    "prix_barre": null,
+    "prix_kg": "110,00 €",
+    "image": "ltg-121069",
+    "format": "330 g · 6 à 8 personnes"
+   },
+   {
+    "ref": 121077,
+    "taille": "500 g",
+    "precision": "terrine operculée, pour 8 à 10 personnes",
+    "prix": "54,50 €",
+    "prix_barre": null,
+    "prix_kg": "109,00 €",
+    "image": "ltg-121077-1",
+    "format": "500 g · 8 à 10 personnes"
+   }
+  ]
+ },
+ {
+  "id": "foie-gras-cru-extra",
+  "nom": "Foie gras de canard cru",
+  "precision": "extra, déveiné et assaisonné",
+  "etiquette": "À cuisiner",
+  "defaut": 0,
+  "image_exposition": "ltg-121010-1",
+  "designation": "Foie gras de canard cru extra déveiné assaisonné, poids fixe 420g",
+  "conditionnement": "Sous-vide",
+  "dlc": "10 jours",
+  "description": "Lobe de foie gras de canard cru extra déveiné et assaisonné sous vide issu des élevages de canard situés au sud de la Loire environ 420g. Il est prêt à être cuisiné, idéal pour la préparation de votre foie gras MAISON en terrine, au torchon",
+  "ingredients": "Foie gras de canard 98%, sel, sucre, poivre blanc, antioxydant : ascorbate de sodium, conservateur : nitrite de sodium.",
+  "valeurs_nutritionnelles": "Energie (kJ) : 1406\nEnergie (Kcal) : 340\nMatières grasses : 30,00\nDont a.g. sat : 9,30\nGlucides : 1,60\nDont sucres : 1,30\nProtéines : 16,00\nSel : 1,70",
+  "conservation": "Frais (à conserver entre 0 et +4°C)",
+  "conseil": "Pour 4 à 5 personnes, facile à préparer, il faut juste le cuire au four entre 30 et 40 mm selon le poids du rôti, sans assaisonnement ni graisse, retourner à mi-cuisson, découper, servir, la viande reste rosée et tendre.\nServir avec un gratin dauphinois, des purées (potimarron, panais, céleri-rave) ou des fruits cuits (pommes, pruneaux, pêches ou abricots.. ).",
+  "variantes": [
+   {
+    "ref": 121010,
+    "taille": "420 g",
+    "precision": "extra, déveiné et assaisonné, 420 g",
+    "prix": "32,00 €",
+    "prix_barre": null,
+    "prix_kg": "76,45 €",
+    "image": "ltg-121010-2",
+    "format": "420 g · 4 à 5 personnes"
+   }
+  ]
+ },
+ {
+  "id": "roti-magret-cinq-baies",
+  "nom": "Rôti de magret de canard",
+  "precision": "aux cinq baies",
+  "etiquette": "Exclusivité",
+  "defaut": 0,
+  "image_exposition": "expo-roti",
+  "designation": "Rôti de magret de canard aux 5 baies, origine France, 800g poids fixe",
+  "conditionnement": "Sous-vide",
+  "dlc": "21 jours",
+  "description": "Une exclusivité Treilles Gourmandes ! Deux magrets, issus des élevages de canard gras situés au Sud de la Loire, ficelés comme un rôti, assaisonnés avec un mélange de 5 baies. Facile à préparer, il faut juste le cuire au four entre  30 et 40 mm selon le poids du rôti. Il faut compter un rôti pour 4 à 5 personnes.",
+  "ingredients": "Magret de canard 98% (origine France), sel, stabilisants : E450, E451, sucre, mélange 5 baies 04% (poivre noir, coriandre, baies roses, poivre blanc, piment de Jamaique concassé, poivre vert), antioxydant : ascorbate de sodium, conservateur : nitrite de sodium.",
+  "valeurs_nutritionnelles": "Energie (kJ) : 1406\nEnergie (Kcal) : 340\nMatières grasses : 30,00\nDont a.g. sat : 9,30\nGlucides : 1,60\nDont sucres : 1,30\nProtéines : 16,00\nSel : 1,70",
+  "conservation": "Frais (à conserver entre 0 et +4°C)",
+  "conseil": "Pour 4 à 5 personnes, facile à préparer, il faut juste le cuire au four entre 30 et 40 mm selon le poids du rôti, sans assaisonnement ni graisse, retourner à mi-cuisson, découper, servir, la viande reste rosée et tendre.\nServir avec un gratin dauphinois, des purées (potimarron, panais, céleri-rave) ou des fruits cuits (pommes, pruneaux, pêches ou abricots.. ).",
+  "variantes": [
+   {
+    "ref": 122038,
+    "taille": "800 g",
+    "precision": "aux cinq baies, 800 g, pour 4 à 5 personnes",
+    "prix": "21,55 €",
+    "prix_barre": null,
+    "prix_kg": "26,95 €",
+    "image": "ltg-122008",
+    "format": "800 g · 4 à 5 personnes"
+   }
+  ]
+ },
+ {
+  "id": "bloc-foie-gras-coteaux-du-layon",
+  "nom": "Bloc de foie gras de canard",
+  "precision": "au Coteaux du Layon",
+  "etiquette": null,
+  "defaut": 1,
+  "image_exposition": null,
+  "designation": "Bloc de foie gras de canard au Coteaux du Layon",
+  "conditionnement": "Verrine TO",
+  "dlc": "2 ans",
+  "description": "Le bloc de foie gras est la version tartinable du foie gras, il est composé de morceaux de foie gras, assaisonnés puis émulsionnés, puis délicatement parfumés avec le Coteaux du Layon pour la douceur angevine. Il s’apprécie aussi bien à l’apéritif sur des toasts ou en entrée.",
+  "ingredients": "Foie gras de canard 88%, eau, Coteaux du layon 1,6%, sel, poivre blanc, sucre",
+  "valeurs_nutritionnelles": "Energie (kJ) : 2188\nEnergie (Kcal) : 531\nMatières grasses : 56,00\nDont a.g. sat : 25,00\nGlucides : 1.6\nDont sucres : 1.3\nProtéines : 5.3\nSel : 1.40",
+  "conservation": "Température ambiante",
+  "conseil": "Mettre au réfrigérateur quelques heures avant de déguster.",
+  "variantes": [
+   {
+    "ref": 111008,
+    "taille": "50 g",
+    "precision": "au Coteaux du Layon, verrine 50 g",
+    "prix": "4,95 €",
+    "prix_barre": null,
+    "prix_kg": "99,00 €",
+    "image": "ltg-111008",
+    "format": "Verrine · 50 g"
+   },
+   {
+    "ref": 111051,
+    "taille": "90 g",
+    "precision": "au Coteaux du Layon, verrine 90 g",
+    "prix": "8,30 €",
+    "prix_barre": null,
+    "prix_kg": "92,22 €",
+    "image": "ltg-111051",
+    "format": "Verrine · 90 g"
+   }
+  ]
+ },
+ {
+  "id": "magret-seche-fume",
+  "nom": "Magret de canard",
+  "precision": "séché, fumé au bois de hêtre",
+  "etiquette": null,
+  "defaut": 0,
+  "image_exposition": "expo-magret-fume",
+  "designation": "Magret de canard séché fumé tranché",
+  "conditionnement": "Plaque traiteur sous-vide",
+  "dlc": "45 jours",
+  "description": "Affiné avec soin puis délicatement fumé au bois de hêtre. Déjà tranché, il se déguste facilement et révèle une texture tendre et des arômes subtils, à la fois gourmands et raffinés.\nIdéal pour vos apéritifs, salades composées ou plateaux de charcuterie, il apportera une touche authentique et conviviale à vos repas.",
+  "ingredients": "Magret de canard 97% (origine France), sel, poivre, sucre, conservateur : nitrite de sodium.",
+  "valeurs_nutritionnelles": "Energie (kJ) : 2116\nEnergie (Kcal) : 511\nMatières grasses : 45,00\nDont a.g. sat : 14,00\nGlucides : 1,9\nDont sucres : 1.50\nProtéines : 24.00\nSel : 3.60",
+  "conservation": "Frais (à conserver entre 0 et +4°C)",
+  "conseil": "Idéal pour vos apéritifs, salades composées ou plateaux de charcuterie, il apportera une touche authentique et conviviale à vos repas.",
+  "variantes": [
+   {
+    "ref": 122022,
+    "taille": "90 g",
+    "precision": "séché et fumé, tranché, 90 g",
+    "prix": "5,20 €",
+    "prix_barre": null,
+    "prix_kg": "57,78 €",
+    "image": "ltg-122022",
+    "format": "Tranché · 90 g"
+   },
+   {
+    "ref": 122024,
+    "taille": "250 g",
+    "precision": "séché et fumé, tranché, 250 g",
+    "prix": "12,50 €",
+    "prix_barre": null,
+    "prix_kg": "50,00 €",
+    "image": "ltg-122024",
+    "format": "Tranché · 250 g"
+   }
+  ]
+ },
+ {
+  "id": "emiettes-canard-foie-gras",
+  "nom": "Émiettés de canard",
+  "precision": "au foie gras de canard, 25 %",
+  "etiquette": null,
+  "defaut": 1,
+  "image_exposition": "ltg-112066-112044",
+  "designation": "Emiettés de canard au foie de canard (25% foie gras)",
+  "conditionnement": "Verrine TO",
+  "dlc": "2 ans",
+  "description": "L’émietté pur canard est une préparation généreuse et gourmande qui associe la texture rustique du canard à la finesse fondante du foie gras. Parfait pour un apéritif à partager, sur des toasts ou encore en guise d’entrée pour vos soirées gourmandes.",
+  "ingredients": "Viande de canard (origine FR) 60%, foie gras de canard 25%, graisse de canard, sel, poivre.",
+  "valeurs_nutritionnelles": "Energie (kJ) : 2090\nEnergie (Kcal) : 520\nMatières grasses : 52,00\nDont a.g. sat : 19,00\nGlucides : 0,60\nDont sucres : 0\nProtéines : 11\nSel : 0,84",
+  "conservation": "Température ambiante",
+  "conseil": "Mettre au réfrigérateur quelques heures avant de déguster.\n\nAprès ouverture, conserver au réfrigérateur et consommer dans les 3 jours.",
+  "variantes": [
+   {
+    "ref": 112066,
+    "taille": "90 g",
+    "precision": "au foie gras de canard, 25 %, 90 g",
+    "prix": "3,70 €",
+    "prix_barre": null,
+    "prix_kg": "41,11 €",
+    "image": "ltg-112066",
+    "format": "Verrine · 90 g"
+   },
+   {
+    "ref": 112044,
+    "taille": "180 g",
+    "precision": "au foie gras de canard, 25 %, 180 g",
+    "prix": "6,85 €",
+    "prix_barre": null,
+    "prix_kg": "38,06 €",
+    "image": "ltg-112044",
+    "format": "Verrine · 180 g"
+   }
+  ]
+ },
+ {
+  "id": "terrine-canard-orange-cointreau",
+  "nom": "Terrine de canard",
+  "precision": "écorces d'orange et Cointreau",
+  "etiquette": null,
+  "defaut": 1,
+  "image_exposition": "ltg-112059-112018",
+  "designation": "Terrine de canard écorces d'orange et Cointreau",
+  "conditionnement": "Verrine TO",
+  "dlc": "2 ans",
+  "description": "Notre terrine associe la richesse du canard à des notes délicatement fruitées et parfumées. Les écorces d’orange apportent une touche légèrement acidulée, tandis que le Cointreau révèle des arômes d’agrume subtils et élégants. Une recette raffinée et équilibrée, idéale à déguster bien fraîche, sur du pain toasté, en entrée ou lors d’un moment festif.",
+  "ingredients": "Viande de canard 36% (origine France), gorge de porc (origine France), foie de volaille, zestes d’orange 6%, OEUFS, sel, Cointreau 1%, amidon de maïs, jus d’orange, échalotes, poivre, ail, thym.",
+  "valeurs_nutritionnelles": "Energie (kJ) : 142\nEnergie (Kcal) : 351\nMatières grasses : 32,00\nDont a.g. sat : 11,00\nGlucides : 1.3\nDont sucres : 0\nProtéines : 15\nSel : 1,60",
+  "conservation": "Température ambiante",
+  "conseil": "Mettre au réfrigérateur quelques heures avant de déguster.\n\nAprès ouverture, conserver au réfrigérateur et consommer dans les 3 jours.",
+  "variantes": [
+   {
+    "ref": 112059,
+    "taille": "90 g",
+    "precision": "écorces d'orange et Cointreau, 90 g",
+    "prix": "3,30 €",
+    "prix_barre": null,
+    "prix_kg": "36,67 €",
+    "image": "ltg-112059",
+    "format": "Verrine · 90 g"
+   },
+   {
+    "ref": 112018,
+    "taille": "180 g",
+    "precision": "écorces d'orange et Cointreau, 180 g",
+    "prix": "5,10 €",
+    "prix_barre": null,
+    "prix_kg": "28,33 €",
+    "image": "ltg-112018",
+    "format": "Verrine · 180 g"
+   }
+  ]
+ },
+ {
+  "id": "terrine-sanglier-petits-oignons",
+  "nom": "Terrine de sanglier",
+  "precision": "aux petits oignons",
+  "etiquette": null,
+  "defaut": 0,
+  "image_exposition": null,
+  "designation": "Terrine de sanglier aux petits oignons",
+  "conditionnement": "Verrine TO",
+  "dlc": "2 ans",
+  "description": "Notre terrine est préparée à partir de viande de sanglier sélectionnée, associée à de doux oignons fondants qui apportent une touche sucrée et délicate. Sa texture généreuse et parfumée met en valeur le goût authentique et sauvage de la viande. Une terrine rustique et savoureuse, idéale à déguster fraîche sur du pain de campagne ou toasté, en entrée ou à l’apéritif.",
+  "ingredients": "Viande de sanglier 38% (origine France), gorge de porc (origine France), foie de volaille, oignon grelot 7.5%, OEUF entier, Armagnac, sel, poivre, ail, muscade.",
+  "valeurs_nutritionnelles": "Energie (kJ) : 1052\nEnergie (Kcal) : 253\nMatières grasses : 20\nDont a.g. sat : 6.9\nGlucides : 0.6\nDont sucres : 0\nProtéines : 18\nSel : 1.20",
+  "conservation": "Température ambiante",
+  "conseil": "Mettre au réfrigérateur quelques heures avant de déguster.\n\nAprès ouverture, conserver au réfrigérateur et consommer dans les 3 jours.",
+  "variantes": [
+   {
+    "ref": 113024,
+    "taille": "180 g",
+    "precision": "aux petits oignons, 180 g",
+    "prix": "5,10 €",
+    "prix_barre": null,
+    "prix_kg": "28,33 €",
+    "image": "ltg-113024",
+    "format": "Verrine · 180 g"
+   }
+  ]
+ },
+ {
+  "id": "terrine-cerf-foie-gras",
+  "nom": "Terrine de cerf",
+  "precision": "au foie gras de canard",
+  "etiquette": "−10 %",
+  "defaut": 0,
+  "image_exposition": null,
+  "designation": "Terrine de cerf (16% foie gras)",
+  "conditionnement": "Bocal Le Parfait",
+  "dlc": "2 ans",
+  "description": "Notre terrine associe la puissance délicate de la viande de cerf à l’onctuosité du foie gras. Ce mariage apporte une texture fondante et un équilibre subtil entre caractère et douceur. Idéale à déguster fraîche sur du pain toasté, en entrée ou pour accompagner un moment festif.",
+  "ingredients": "Viande de cerf 32% (origine France), gorge de porc (origine France), gras de porc (origine France), foie gras de canard 9%, Foie de veau, OEUF, pomme, échalote, Cognac, CREME LIQUIDE (crème(LAIT), stabilisants : E407), sel, poivre blanc, sucre, conservateur : nitrite de sodium.",
+  "valeurs_nutritionnelles": "Energie (kJ) : 1109\nEnergie (Kcal) : 267\nMatières grasses : 23.00\nDont a.g. sat : 8.90\nGlucides : 2.00\nDont sucres : 1.00\nProtéines : 14\nSel : 1.40",
+  "conservation": "Température ambiante",
+  "conseil": null,
+  "variantes": [
+   {
+    "ref": 113161,
+    "taille": "Bocal",
+    "precision": "au foie gras de canard, bocal Le Parfait",
+    "prix": "7,47 €",
+    "prix_barre": "8,30 €",
+    "prix_kg": null,
+    "image": "ltg-113161",
+    "format": "Bocal Le Parfait"
+   }
+  ]
+ },
+ {
+  "id": "cuisse-canard-confite",
+  "nom": "Cuisse de canard confite",
+  "precision": "à la graisse de canard",
+  "etiquette": null,
+  "defaut": 0,
+  "image_exposition": "expo-cuisse",
+  "designation": "Cuisse de canard confite",
+  "conditionnement": "Sachet",
+  "dlc": "2 ans",
+  "description": "Notre cuisse de canard est confite de manière traditionnelle pour obtenir une viande tendre et fondante. Elle conserve toute sa saveur et sa texture, prête à être réchauffée et dégustée facilement. Le sachet se garde à température ambiante. Idéal à accompagner de pommes de terre, de légumes rôtis ou d’une purée maison pour un repas réconfortant. Le conditionnement en sachet conserve souple nous permet d’allier la qualité d’une cuisson sous vide et la conservation pendant 2 ans à température ambiante.",
+  "ingredients": "Cuisse de canard gras (85%) (origine France), graisse de canard, sel.",
+  "valeurs_nutritionnelles": "Energie (kJ) : 1992\nEnergie (Kcal) : 483\nMatières grasses : 48\nDont a.g. sat : 16\nGlucides : 0.6\nDont sucres : 0.0\nProtéines : 12\nSel : 1,2",
+  "conservation": "Température ambiante",
+  "conseil": "Plonger le sachet fermé dans l’eau frémissante 10 minutes ou réchauffer au four à 180°C pendant 20 min, puis mettre sous le grill pendant 3 min pour faire griller la peau.\n\nAccompagner de pommes de terres sautées.",
+  "variantes": [
+   {
+    "ref": 112001,
+    "taille": "1 cuisse",
+    "precision": "une cuisse de 220 g, en sachet",
+    "prix": "6,30 €",
+    "prix_barre": null,
+    "prix_kg": "28,64 €",
+    "image": "ltg-112001",
+    "format": "1 cuisse · 220 g"
+   },
+   {
+    "ref": 112002,
+    "taille": "5 cuisses",
+    "precision": "cinq cuisses, 1,2 kg",
+    "prix": "33,40 €",
+    "prix_barre": null,
+    "prix_kg": "27,83 €",
+    "image": "ltg-112002",
+    "format": "5 cuisses · 1,2 kg"
+   },
+   {
+    "ref": 112003,
+    "taille": "6 cuisses",
+    "precision": "six cuisses, 1,2 kg",
+    "prix": "33,40 €",
+    "prix_barre": null,
+    "prix_kg": "27,83 €",
+    "image": "ltg-112002",
+    "format": "6 cuisses · 1,2 kg"
+   }
+  ]
+ },
+ {
+  "id": "gesiers-canard-confits",
+  "nom": "Gésiers de canard confits",
+  "precision": "émincés",
+  "etiquette": null,
+  "defaut": 0,
+  "image_exposition": null,
+  "designation": "Gésiers de canard émincés confits",
+  "conditionnement": "Verrine TO",
+  "dlc": "2 ans",
+  "description": "Nos gésiers de canard sont confits dans la graisse de canard de manière traditionnelle puis émincés. Ils seront excellents pour vos salades gourmandes , sur des pommes de terre sautées.",
+  "ingredients": "Gésiers de canard 90%, graisse de canard, sel, ail, laurier, conservateur : nitrite de sodium",
+  "valeurs_nutritionnelles": "Energie (kJ) : 632\nEnergie (Kcal) : 149\nMatières grasses : 2.1\nDont a.g. sat : 0.7\nGlucides : 0\nDont sucres : 0\nProtéines : 32\nSel : 1.90",
+  "conservation": "Température ambiante",
+  "conseil": "Réchauffer vos gésiers de canard doucement à la poêle, égoutter (garder la graisse pour faire rissoler quelques pommes de terre), disposer sur un lit de salade agrémentée de cerneaux de noix, quelques tranches de magret fumé, dés de foie gras…",
+  "variantes": [
+   {
+    "ref": 112010,
+    "taille": "350 g",
+    "precision": "émincés, verrine 350 g",
+    "prix": "10,15 €",
+    "prix_barre": null,
+    "prix_kg": "29,00 €",
+    "image": "ltg-112010",
+    "format": "Verrine · 350 g"
+   }
+  ]
+ },
+ {
+  "id": "manchons-canard-cassis",
+  "nom": "Manchons de canard",
+  "precision": "sauce au cassis",
+  "etiquette": null,
+  "defaut": 0,
+  "image_exposition": "ltg-112032-112037",
+  "designation": "Manchons de canard au cassis",
+  "conditionnement": "Verrine TO",
+  "dlc": "2 ans",
+  "description": "Les manchons de canard sont cuisinés lentement pour obtenir une viande tendre et savoureuse. La sauce au cassis apporte une note fruitée et légèrement acidulée, qui sublime le goût du canard tout en lui donnant une touche d’élégance. Un plat généreux et gourmand, idéal à accompagner de pommes de terre, de légumes rôtis ou d’une purée maison.\n370g : Mono-portion\n740g : 2/3 personne",
+  "ingredients": "manchon de canard 51% (origine France), vin blanc, cassis 5%, carottes, sucre, vin rouge, vinaigre, oignons grelots, amidon de maïs, sel, farine de BLE, concentré de tomates, fond de veau (arômes (GLUTEN), légumes (CELERI), sel, matières grasses animales, sirop de glucose, viande de veau, extrait de levure, exhausteurs de goûts : E621 et E635, épices), bouillon de poule (sel, arômes, sirop de glucose, graisse de poule 6%, LACTOSE, protéines animales hydrolysées, LACTOPROTEINES, épices), colorant : E150b, stabilisant : E450, poivre, échantes, oignons.",
+  "valeurs_nutritionnelles": "Energie : 664 kJ (159 kcal)\nMatières grasses : 9.1 g dont acides gras saturés : 2.70 g\nGlucides : 7.6 g dont sucres :  4.8 g\nProtéines : 12 g\nSel : 1.7 g",
+  "conservation": "Température ambiante",
+  "conseil": "A réchauffer. A conserver dans un endroit frais et sec. Après ouverture, à conserver au réfrigérateur et à consommer rapidement.",
+  "variantes": [
+   {
+    "ref": 112032,
+    "taille": "370 g",
+    "precision": "sauce au cassis, 370 g, pour une personne",
+    "prix": "6,25 €",
+    "prix_barre": null,
+    "prix_kg": "16,89 €",
+    "image": "ltg-112032",
+    "format": "370 g · pour une personne"
+   },
+   {
+    "ref": 112037,
+    "taille": "740 g",
+    "precision": "sauce au cassis, 740 g, pour 2 à 3 personnes",
+    "prix": "10,50 €",
+    "prix_barre": null,
+    "prix_kg": "14,19 €",
+    "image": "ltg-112037",
+    "format": "740 g · 2 à 3 personnes"
+   }
+  ]
+ },
+ {
+  "id": "coffret-abel-du-petit-thouars",
+  "nom": "Coffret cadeau",
+  "precision": "Abel du Petit Thouars",
+  "etiquette": "À offrir",
+  "defaut": 0,
+  "image_exposition": null,
+  "designation": "Coffret Abel du Petit Thouars",
+  "conditionnement": "Sous film",
+  "dlc": "2 ans",
+  "description": "Une idée cadeau à petit prix",
+  "ingredients": null,
+  "valeurs_nutritionnelles": null,
+  "conservation": "Température ambiante",
+  "conseil": null,
+  "variantes": [
+   {
+    "ref": 116002,
+    "taille": "Coffret",
+    "precision": "Abel du Petit Thouars, trois verrines",
+    "prix": "14,00 €",
+    "prix_barre": null,
+    "prix_kg": null,
+    "image": "ltg-116002",
+    "format": "Idée cadeau à petit prix"
+   }
+  ]
+ },
+ {
+  "id": "coffret-pierre-augustin-beclard",
+  "nom": "Coffret cadeau",
+  "precision": "Pierre-Augustin Béclard",
+  "etiquette": "À offrir",
+  "defaut": 0,
+  "image_exposition": null,
+  "designation": "Coffret Pierre Augustin Béclard",
+  "conditionnement": "Sous film",
+  "dlc": "2 ans",
+  "description": "Une présentation moderne : idéale pour un cadeau de Noël, d’anniversaire",
+  "ingredients": null,
+  "valeurs_nutritionnelles": null,
+  "conservation": "Température ambiante",
+  "conseil": null,
+  "variantes": [
+   {
+    "ref": 116003,
+    "taille": "Coffret",
+    "precision": "Pierre-Augustin Béclard",
+    "prix": "26,00 €",
+    "prix_barre": null,
+    "prix_kg": null,
+    "image": "ltg-116003",
+    "format": "Présentation moderne"
+   }
+  ]
+ }
+]

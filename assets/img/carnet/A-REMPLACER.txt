@@ -1,0 +1,28 @@
+PHOTOS PROVISOIRES DU CARNET — À REMPLACER
+
+Toutes les images de ce dossier viennent du dossier « Photo Charles » (WeTransfer).
+Elles portent un filigrane (Getty Images ou Stocksy) : elles ne peuvent pas être mises en ligne telles quelles.
+Pour remplacer une photo : garder le même nom de fichier et exporter deux tailles en webp,
+  <nom>-720.webp (720 px de large) et <nom>-1400.webp (1400 px de large).
+Les pages n'ont alors rien à changer. Si le cadrage change beaucoup, me le dire pour ajuster les textes alternatifs.
+
+NOM                              FICHIER D'ORIGINE                FILIGRANE PAGES (dossier carnet/)
+--------------------------------------------------------------------------------------------------------------
+magret-cru-planche               912826                           Stocksy   cuisson-magret-de-canard.html
+magret-quadriller-peau           912832                           Stocksy   cuisson-magret-de-canard.html, index.html
+magret-quadrille-assaisonne      912830                           Stocksy   cuisson-magret-de-canard.html
+magret-peau-doree                912836                           Stocksy   cuisson-magret-de-canard.html, index.html, magret-en-voyage.html
+magret-repos                     916456                           Stocksy   cuisson-magret-de-canard.html
+magret-tranche-couteau           912906                           Stocksy   cuisson-magret-de-canard.html, index.html, sushi-foie-gras.html
+magret-tranches-portrait         912831                           Stocksy   cuisson-magret-de-canard.html
+magret-servi-assiette            912838                           Stocksy   cuisson-magret-de-canard.html
+sushi-foie-gras-poele            SEO Mariage sushi et FG.webp     Getty     cuisson-magret-de-canard.html, escalopes-de-foie-gras-poelees.html, index.html, magret-en-voyage.html, sushi-foie-gras.html
+lobe-foie-gras-cru               Lobe de FG.webp                  Getty     cuisses-de-canard-confites.html, escalopes-de-foie-gras-poelees.html, foie-gras-maison.html, index.html
+foie-gras-ardoise-pain-grille    terrine FG.webp                  Getty     sushi-foie-gras.html
+ramen-magret-canard              1291116                          Stocksy   cuisson-magret-de-canard.html, index.html, magret-en-voyage.html
+burger-magret-fume               recette burger Magret.jpg        Stocksy   index.html, magret-en-voyage.html, sushi-foie-gras.html
+bol-magret-legumes-rotis         1325256                          Stocksy   magret-en-voyage.html
+magret-ardoise-lentilles         752303                           Stocksy   (pas utilisée pour l'instant)
+magret-tranche-cresson           phot du magret de canard.jpg     Stocksy   magret-en-voyage.html
+magret-seche-fume-tranches       magret de canard fumé.webp       Getty     (pas utilisée pour l'instant)
+magret-riz-poelon-cuivre         5375353                          Stocksy   (pas utilisée pour l'instant)

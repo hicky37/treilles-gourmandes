@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://www.treillesgourmandes.com/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://www.treillesgourmandes.com/maison.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://www.treillesgourmandes.com/carnet/</loc><lastmod>2026-12-14</lastmod></url>
+  <url>
+    <loc>https://www.treillesgourmandes.com/carnet/cuisson-magret-de-canard.html</loc><lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://www.treillesgourmandes.com/assets/img/carnet/magret-tranche-couteau-1400.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.treillesgourmandes.com/carnet/sushi-foie-gras.html</loc><lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://www.treillesgourmandes.com/assets/img/carnet/sushi-foie-gras-poele-1400.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.treillesgourmandes.com/carnet/magret-en-voyage.html</loc><lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://www.treillesgourmandes.com/assets/img/carnet/ramen-magret-canard-1400.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.treillesgourmandes.com/carnet/foie-gras-maison.html</loc><lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://www.treillesgourmandes.com/assets/img/recettes/foie-gras-maison-1000.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.treillesgourmandes.com/carnet/escalopes-de-foie-gras-poelees.html</loc><lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://www.treillesgourmandes.com/assets/img/carnet/lobe-foie-gras-cru-1400.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.treillesgourmandes.com/carnet/sauce-au-foie-gras.html</loc><lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://www.treillesgourmandes.com/assets/img/recettes/sauce-foie-gras-1000.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.treillesgourmandes.com/carnet/salade-perigourdine.html</loc><lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://www.treillesgourmandes.com/assets/img/recettes/salade-perigourdine-1000.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.treillesgourmandes.com/carnet/roti-de-canard.html</loc><lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://www.treillesgourmandes.com/assets/img/recettes/roti-canard-1000.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.treillesgourmandes.com/carnet/parmentier-de-canard.html</loc><lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://www.treillesgourmandes.com/assets/img/recettes/parmentier-canard-1000.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.treillesgourmandes.com/carnet/cuisses-de-canard-confites.html</loc><lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://www.treillesgourmandes.com/assets/img/recettes/plats/cuisse-assiette-1400.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://www.treillesgourmandes.com/la-boutique.html</loc></url>
+</urlset>
