@@ -69,29 +69,18 @@
   grid-row: 2; position: relative;
   width: var(--canard-l); aspect-ratio: 1132 / 1500;
 }
-/* La planche : chaque morceau relié à ce que l'atelier en fait */
+/* La planche : les six morceaux, de part et d'autre de la treille, comme sur une carte */
 .planche { position: absolute; inset: 0; }
 .repere { position: absolute; top: var(--y); left: 0; width: 100%; height: 0; }
-.repere__point {
-  position: absolute; left: var(--x); top: 0;
-  width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
-  background: var(--rouge); box-shadow: 0 0 0 5px rgba(227, 0, 27, .14);
-  transform: scale(0); transition: transform .5s var(--douce);
-}
-.repere__trait { position: absolute; top: 0; height: 1px; background: var(--or); transform: scaleX(0); transition: transform .9s var(--ample); }
-.repere--gauche .repere__trait { right: calc(100% - var(--x)); width: calc(var(--x) + var(--debord)); transform-origin: right; }
-.repere--droite .repere__trait { left: var(--x); width: calc(100% - var(--x) + var(--debord)); transform-origin: left; }
 .repere__texte {
   position: absolute; top: 0; width: max-content; max-width: 17.5rem;
-  display: grid; gap: 4px;
+  display: grid; gap: 6px;
   opacity: 0; transition: opacity .6s var(--douce), translate .8s var(--douce);
 }
-.repere--gauche .repere__texte { right: calc(100% + var(--debord) + 16px); text-align: right; transform: translateY(-50%); translate: 8px 0; }
-.repere--droite .repere__texte { left: calc(100% + var(--debord) + 16px); transform: translateY(-50%); translate: -8px 0; }
-.repere__texte strong { font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
-.repere__texte em { font-family: var(--f-titre); font-size: 1.15rem; line-height: 1.25; color: var(--gris); text-wrap: balance; }
-.is-planche .repere__point { transform: scale(1); }
-.is-planche .repere__trait { transform: scaleX(1); }
+.repere--gauche .repere__texte { right: calc(100% + var(--debord)); text-align: right; transform: translateY(-50%); translate: 8px 0; }
+.repere--droite .repere__texte { left: calc(100% + var(--debord)); transform: translateY(-50%); translate: -8px 0; }
+.repere__texte strong { font-family: var(--f-titre); font-weight: 500; font-size: clamp(1.6rem, 2.1vw, 2.3rem); line-height: 1; }
+.repere__texte em { font-family: var(--f-titre); font-size: 1.2rem; line-height: 1.25; color: #5A5A5A; text-wrap: balance; }
 .is-planche .repere__texte { opacity: 1; translate: 0 0; }
 /* l'un après l'autre */
 .is-planche .repere:nth-child(2) > * { transition-delay: .12s; }
@@ -134,7 +123,6 @@
 .chapitre--planche { min-height: calc(var(--vue) * 1.35); }
 .chapitre--gauche .chapitre__photo, .chapitre--droite .chapitre__texte, .chapitre--prologue .chapitre__texte { grid-column: 1; grid-row: 1; justify-self: end; }
 .chapitre--gauche .chapitre__texte, .chapitre--droite .chapitre__photo, .chapitre--prologue .chapitre__faits { grid-column: 3; grid-row: 1; justify-self: start; }
-.chapitre__note { grid-column: 2; grid-row: 1; align-self: end; justify-self: center; margin-bottom: 9%; }
 
 .chapitre__texte { max-width: 25rem; }
 .chapitre--droite .chapitre__texte, .chapitre--prologue .chapitre__texte { text-align: right; }
@@ -160,14 +148,12 @@
 .chapitre__faits li { font-family: var(--f-titre); font-size: clamp(1.3rem, 1.6vw, 1.6rem); line-height: 1.2; }
 .chapitre__faits span { display: block; margin-bottom: 4px; font-family: var(--f-texte); font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gris); }
 
-/* La petite histoire qui flotte sur le canard */
+/* La petite précision, sous le texte du chapitre */
 .chapitre__note {
-  max-width: 15.5rem; padding: 14px 18px 12px;
-  background: rgba(255, 255, 255, .94); border-top: 2px solid var(--or);
-  box-shadow: 0 18px 40px -22px rgba(33, 41, 52, .4);
-  font-family: var(--f-titre); font-style: italic; font-size: 1.08rem; line-height: 1.35; text-align: center; text-wrap: balance;
+  margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--or);
+  font-family: var(--f-titre); font-style: italic; font-size: 1.15rem; line-height: 1.35; text-wrap: balance;
 }
-.chapitre__note strong { display: block; margin-bottom: 4px; font-family: var(--f-texte); font-style: normal; font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--rouge); }
+.chapitre__note strong { display: block; margin-bottom: 5px; font-family: var(--f-texte); font-style: normal; font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--rouge); }
 
 /* la planche, en texte : lue par les lecteurs d'écran sur grand écran, affichée sur mobile */
 .medaillon, .planche-liste { display: none; }
@@ -187,14 +173,11 @@
   }
   .js .chapitre--droite .chapitre__photo { clip-path: inset(0 100% 0 0); }
   .js .chapitre__photo img { scale: 1.12; transition: scale 1.8s var(--douce); }
-  .js .chapitre__note { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--douce) .35s, transform .9s var(--douce) .35s; }
 
   .js .chapitre.is-actif .chapitre__texte, .js .chapitre.is-actif .chapitre__faits { opacity: 1; translate: 0 calc(var(--c) * 36px); }
   .js .chapitre.is-actif .chapitre__photo { clip-path: inset(0); }
   .js .chapitre.is-actif .chapitre__photo img { scale: 1; }
-  .js .chapitre.is-actif .chapitre__note { opacity: 1; transform: none; animation: flotte 6s ease-in-out 1.2s infinite; }
 }
-@keyframes flotte { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 
 /* ---------- 3. Les règles du foie gras ---------- */
 .regles {
@@ -240,7 +223,6 @@
   .chapitre__texte, .chapitre--droite .chapitre__texte, .chapitre--prologue .chapitre__texte { max-width: 32rem; margin: 0 auto; text-align: left; }
   .chapitre__faits { max-width: 32rem; margin: 30px auto 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .chapitre__faits li { font-size: 1.15rem; }
-  .chapitre__note { max-width: 32rem; margin: 24px auto 0; text-align: left; }
   .chapitre--planche { min-height: 0; }
   .chapitre--planche > :not(.medaillon):not(.planche-liste),
   .chapitre--planche .planche-liste { position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; }
@@ -346,7 +328,6 @@
 }
 @media (min-width: 901px) {
   .recit__canard { translate: 0 -2.6%; }
-  .chapitre__note { margin-bottom: -10px; background: var(--blanc); }
 }
 @media (max-width: 900px) {
   .medaillon { --canard-l: min(84vw, 25rem); display: block; position: relative; width: var(--canard-l); aspect-ratio: 1; margin: 0 auto 34px; }
