@@ -72,7 +72,7 @@
     minuteur = setTimeout(function () {
       grand.textContent = ch.getAttribute('data-grand');
       sous.textContent = ch.getAttribute('data-sous');
-      coeur.classList.toggle('is-mot', ch.classList.contains('chapitre--planche'));
+      coeur.classList.toggle('is-mot', grand.textContent.length > 4);
       coeur.classList.remove('is-change');
     }, calme ? 0 : 280);
   };
