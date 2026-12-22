@@ -331,10 +331,11 @@
 /* Le canard du récit : un mulard détouré, un peu plus large que son cadre */
 .recit__canard img { position: absolute; left: -6%; top: 8%; width: 112%; max-width: none; height: auto; mix-blend-mode: normal; }
 .chapitre[data-chapitre="1"] .chapitre__photo img { object-position: 60% 50%; }
-.chapitre[data-chapitre="3"] .chapitre__photo img { object-position: 54% 50%; }
+.chapitre[data-chapitre="3"] .chapitre__photo img { object-position: 49% 50%; }
 .credits { max-width: 1080px; margin: 28px auto 0; font-size: 11.5px; line-height: 1.6; text-align: center; color: var(--gris); }
 .credits a { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 900px) {
   .chapitre__canard { width: min(100%, 30rem); height: auto; margin: 10px auto 0; }
 }
 @media (max-width: 900px) { .recit__scene.is-planche .recit__canard { opacity: 0; } }
+@media (min-width: 901px) { .chapitre__note { margin-bottom: 2%; } }
