@@ -54,19 +54,6 @@
   justify-items: center; align-items: center;
 }
 
-/* Le grand chiffre derrière le canard : 1986, puis I, II, III, IV */
-.recit__fond {
-  position: absolute; left: 50%; top: 50%; z-index: -1;
-  transform: translate(-50%, -54%);
-  font-family: var(--f-titre); font-weight: 500; font-variant-numeric: lining-nums;
-  font-size: clamp(9rem, 27vw, 30rem); line-height: 1; letter-spacing: -.02em; white-space: nowrap;
-  color: rgba(201, 158, 101, .1);
-  -webkit-text-stroke: 1px rgba(201, 158, 101, .55);
-  transition: opacity .32s var(--douce), transform .9s var(--douce);
-}
-.recit__fond.is-change { opacity: 0; transform: translate(-50%, -50%); }
-.recit__fond.is-vide { opacity: 0; }
-
 .recit__entete {
   grid-row: 1; align-self: end; text-align: center;
   display: grid; gap: 6px;
@@ -82,14 +69,6 @@
   grid-row: 2; position: relative;
   width: var(--canard-l); aspect-ratio: 1132 / 1500;
 }
-.recit__canard img {
-  width: 100%; height: 100%;
-  mix-blend-mode: multiply;                       /* le fond blanc de la photo disparaît, le chiffre passe dessous */
-  transform: translateX(calc(var(--penche, 0) * 10px)) rotate(calc(var(--penche, 0) * .8deg));
-  transition: transform 1.6s var(--douce);
-}
-.recit__scene.is-planche .recit__canard img { transform: scale(1.03); }
-
 /* La planche : chaque morceau relié à ce que l'atelier en fait */
 .planche { position: absolute; inset: 0; }
 .repere { position: absolute; top: var(--y); left: 0; width: 100%; height: 0; }
@@ -191,8 +170,8 @@
 .chapitre__note strong { display: block; margin-bottom: 4px; font-family: var(--f-texte); font-style: normal; font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--rouge); }
 
 /* la planche, en texte : lue par les lecteurs d'écran sur grand écran, affichée sur mobile */
-.chapitre__canard, .planche-liste { display: none; }
-.chapitre--planche > :not(.chapitre__canard):not(.planche-liste) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); }
+.medaillon, .planche-liste { display: none; }
+.chapitre--planche > :not(.medaillon):not(.planche-liste) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); }
 .chapitre--planche .planche-liste { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); }
 
 /* Mouvement : seulement si le visiteur l'accepte, et seulement quand le script est là */
@@ -254,8 +233,8 @@
   /* le canard devient un filigrane, les chapitres se lisent l'un sous l'autre */
   .recit { --rang: 0px; --fil: 0px; --canard-l: min(78vw, calc((var(--vue) - 40px) * .7547)); }
   .recit__entete, .recit__fil, .planche { display: none; }
-  .recit__canard { opacity: .1; }
-  .recit__fond { font-size: 46vw; }
+  .recit__scene { display: none; }
+  .recit__chapitres { margin-top: 0; }
   .chapitre { display: block; min-height: 0; padding: 14svh var(--gouttiere); }
   .chapitre__photo { width: 100%; max-width: 30rem; margin: 0 auto 30px; aspect-ratio: 4 / 3; }
   .chapitre__texte, .chapitre--droite .chapitre__texte, .chapitre--prologue .chapitre__texte { max-width: 32rem; margin: 0 auto; text-align: left; }
@@ -263,9 +242,8 @@
   .chapitre__faits li { font-size: 1.15rem; }
   .chapitre__note { max-width: 32rem; margin: 24px auto 0; text-align: left; }
   .chapitre--planche { min-height: 0; }
-  .chapitre--planche > :not(.chapitre__canard):not(.planche-liste),
+  .chapitre--planche > :not(.medaillon):not(.planche-liste),
   .chapitre--planche .planche-liste { position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; }
-  .chapitre__canard { display: block; width: min(64vw, 22rem); margin: 30px auto 10px; mix-blend-mode: multiply; }
   .chapitre--planche .planche-liste { display: grid; gap: 14px; max-width: 32rem; margin: 0 auto; }
   .planche-liste li { padding-top: 14px; border-top: 1px solid var(--ligne); }
   .planche-liste strong { display: block; font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
@@ -328,14 +306,49 @@
   .chapitre { padding-top: 8svh; padding-bottom: 8svh; }
 }
 
-/* Le canard du récit : un mulard détouré, un peu plus large que son cadre */
-.recit__canard img { position: absolute; left: -6%; top: 8%; width: 112%; max-width: none; height: auto; mix-blend-mode: normal; }
 .chapitre[data-chapitre="1"] .chapitre__photo img { object-position: 60% 50%; }
 .chapitre[data-chapitre="3"] .chapitre__photo img { object-position: 49% 50%; }
 .credits { max-width: 1080px; margin: 28px auto 0; font-size: 11.5px; line-height: 1.6; text-align: center; color: var(--gris); }
 .credits a { text-decoration: underline; text-underline-offset: 2px; }
-@media (max-width: 900px) {
-  .chapitre__canard { width: min(100%, 30rem); height: auto; margin: 10px auto 0; }
+
+/* ---------- La treille : une vigne au trait, qui pousse en couronne au fil du récit ----------
+   Dessin : outils/treille/build_treille.py. Avancée : assets/js/maison.js (--pousse, .is-ouverte). */
+.treille { display: block; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.recit__canard .treille { position: absolute; left: -7%; top: 50%; width: 114%; aspect-ratio: 1; transform: translateY(-50%); }
+.t-cercle { stroke: rgba(201, 158, 101, .38); stroke-width: 1.2; }
+.t-brin { stroke: #8C6A3F; stroke-width: 3.4; }
+.t-brin--2 { stroke: var(--or); stroke-width: 2.2; }
+.t-limbe { fill: #F6EFE4; stroke: var(--encre); stroke-width: 1.7; }
+.t-ombre { fill: rgba(201, 158, 101, .3); }
+.t-nerv { stroke: var(--encre); stroke-width: .8; opacity: .62; }
+.t-tige { stroke: #8C6A3F; stroke-width: 2.6; }
+.t-vrille { stroke: #8C6A3F; stroke-width: 1.7; }
+.t-grain { fill: #E6D0AC; stroke: var(--encre); stroke-width: 1.3; }
+.t-eclat { stroke: rgba(255, 255, 255, .8); stroke-width: 1.4; }
+.pousse { transform: translate(var(--x), var(--y)); }
+
+.recit__coeur {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: grid; justify-items: center; gap: calc(var(--canard-l) * .022);
+  text-align: center; white-space: nowrap;
+  transition: opacity .28s var(--douce), translate .6s var(--douce);
 }
-@media (max-width: 900px) { .recit__scene.is-planche .recit__canard { opacity: 0; } }
-@media (min-width: 901px) { .chapitre__note { margin-bottom: 2%; } }
+.recit__coeur.is-change { opacity: 0; translate: 0 10px; }
+.recit__coeur-grand { font-family: var(--f-titre); font-weight: 500; font-variant-numeric: lining-nums; font-size: calc(var(--canard-l) * .27); line-height: .86; letter-spacing: -.015em; color: var(--encre); }
+.recit__coeur-sous { font-family: var(--f-titre); font-style: italic; font-size: max(1.15rem, calc(var(--canard-l) * .054)); line-height: 1.1; color: var(--rouge); }
+.recit__coeur.is-mot .recit__coeur-grand { font-size: calc(var(--canard-l) * .125); line-height: 1; }
+.recit__coeur.is-mot .recit__coeur-sous { font-size: calc(var(--canard-l) * .085); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .t-brin { stroke-dasharray: 1.001 1.001; stroke-dashoffset: calc(1 - var(--pousse, 0)); }
+  .js .pousse { scale: 0; opacity: 0; transition: scale .9s var(--douce), opacity .3s linear; transform-origin: 0 0; }
+  .js .pousse.is-ouverte { scale: 1; opacity: 1; }
+}
+@media (min-width: 901px) {
+  .recit__canard { translate: 0 -2.6%; }
+  .chapitre__note { margin-bottom: -10px; background: var(--blanc); }
+}
+@media (max-width: 900px) {
+  .medaillon { --canard-l: min(84vw, 25rem); display: block; position: relative; width: var(--canard-l); aspect-ratio: 1; margin: 0 auto 34px; }
+  .medaillon .treille { width: 100%; height: 100%; }
+}
