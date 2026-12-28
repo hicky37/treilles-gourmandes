@@ -1,0 +1,230 @@
+/* Les Treilles Gourmandes — La boutique en ligne (page écrite par outils/boutique/build_boutique.py) */
+.page-bq { --creme: #F4EEE5; --collant: 70px; }
+.page-bq [hidden] { display: none !important; }
+
+.bq-titre { font-family: var(--f-titre); font-weight: 500; font-size: clamp(2.7rem, 4.4vw, 4.7rem); line-height: .98; letter-spacing: -.015em; text-wrap: balance; }
+
+/* ---------- Ouverture : la table est mise ---------- */
+.bq-ouverture { position: relative; display: grid; align-items: center; min-height: min(78vh, 800px); overflow: hidden; background: #2B2019; color: var(--blanc); }
+/* l'assiette à gauche, entière ; le bois s'éteint à droite pour laisser la place aux mots */
+.bq-ouverture__photo { position: absolute; inset: 0 auto 0 0; width: 74%; height: 100%; object-fit: cover; object-position: 46% 62%; }
+.bq-ouverture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(43, 32, 25, 0) 55%, rgba(43, 32, 25, .82) 67%, #2B2019 73.8%); }
+.bq-ouverture__texte { position: relative; z-index: 1; justify-self: end; width: 34.5%; padding: 64px var(--gouttiere) 64px 0; }
+.bq-ouverture__titre { font-family: var(--f-titre); font-weight: 500; font-size: clamp(2.7rem, 4.7vw, 5.8rem); line-height: .97; letter-spacing: -.02em; text-wrap: balance; }
+.bq-ouverture__chapo { max-width: 34ch; margin-top: 26px; font-size: 18px; line-height: 1.6; }
+.bq-ouverture__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 34px; }
+.bq-ouverture__plat { padding: 12px 0; font-size: 15px; text-decoration: underline; text-decoration-color: var(--or); text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.bq-ouverture__plat:hover { text-decoration-color: currentColor; }
+.bq-ouverture :focus-visible { outline-color: var(--blanc); }
+
+/* ---------- Les rayons, toujours sous la main ---------- */
+.bq-barre {
+  position: sticky; top: var(--collant); z-index: 30; display: flex; align-items: stretch; justify-content: space-between; gap: 24px;
+  padding: 0 var(--gouttiere); background: var(--blanc); border-bottom: 1px solid var(--ligne);
+}
+.bq-barre__nav { display: flex; gap: clamp(18px, 2.4vw, 40px); overflow-x: auto; scrollbar-width: none; }
+.bq-barre__nav::-webkit-scrollbar { display: none; }
+.bq-barre__nav a { display: flex; align-items: center; min-height: 58px; padding-top: 3px; white-space: nowrap; font-size: 15px; box-shadow: inset 0 0 0 var(--rouge); transition: color .25s, box-shadow .25s; }
+.bq-barre__nav a:hover { color: var(--rouge); }
+.bq-barre__nav a[aria-current] { box-shadow: inset 0 -2px 0 var(--rouge); }
+.bq-barre__nav a:focus-visible { outline-offset: -3px; }
+.bq-recherche { position: relative; flex: 0 0 236px; display: flex; align-items: center; }
+.bq-recherche svg { position: absolute; left: 2px; width: 19px; height: 19px; pointer-events: none; }
+.bq-recherche input { width: 100%; height: 44px; padding: 3px 0 0 32px; border: 0; background: none; font: 400 16px var(--f-texte); color: var(--encre); }
+.bq-recherche input::placeholder { color: var(--gris); }
+.bq-recherche input:focus { outline: none; box-shadow: inset 0 -1px 0 var(--encre); }
+.bq-resultat { padding: 40px var(--gouttiere) 0; font-family: var(--f-titre); font-size: 1.7rem; line-height: 1.2; }
+.bq-cherche .bq-scene, .bq-cherche .bq-convives, .bq-cherche .bq-service { display: none; }
+.bq-cherche .bq-rayon { padding-top: 28px; padding-bottom: 0; }
+.bq-cherche .bq-rayon .bq-grille { margin-top: 0; }
+.bq-cherche.page-bq { min-height: 90vh; padding-bottom: 80px; }
+
+/* ---------- Un rayon : le plat servi, puis les produits ---------- */
+.bq-rayon { padding-bottom: clamp(72px, 8vw, 128px); scroll-margin-top: calc(var(--collant) + 58px); }
+.bq-scene { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); background: var(--creme); }
+.bq-rayon--inverse .bq-scene { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+.bq-rayon--inverse .bq-scene__photo { order: 2; }
+.bq-scene__photo { position: relative; min-height: clamp(420px, 44vw, 680px); overflow: hidden; background: #E4D9CA; }
+.bq-scene__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bq-scene__texte { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: clamp(32px, 4vw, 68px) clamp(24px, 3.4vw, 60px); }
+.bq-scene__phrase { max-width: 36ch; margin-top: -14px; font-size: 17px; line-height: 1.65; }
+.bq-scene__texte .bq-titre + .bq-scene__phrase { margin-bottom: auto; }
+.bq-surphoto { padding-top: 22px; border-top: 1px solid #D9CCB8; }
+.bq-surphoto__titre { font-size: 14px; color: var(--gris); }
+.bq-surphoto__nom { margin-top: 4px; font-family: var(--f-titre); font-weight: 600; font-size: 1.55rem; line-height: 1.15; text-wrap: balance; }
+.bq-surphoto__nom a:hover { color: var(--rouge); }
+.bq-surphoto__prix { margin: 8px 0 20px; font-size: 16px; font-variant-numeric: tabular-nums; }
+
+.bq-grille {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 4vw, 64px) clamp(14px, 1.7vw, 28px);
+  max-width: calc(1640px + 2 * var(--gouttiere)); margin: clamp(36px, 4vw, 64px) auto 0; padding: 0 var(--gouttiere);
+}
+.bq-carte { display: flex; flex-direction: column; scroll-margin-top: 150px; }
+.bq-carte__photo { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: #EFE7DC; }
+.bq-carte__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bq-carte__servi { opacity: 0; transition: opacity .6s var(--douce); }
+@media (hover: hover) { .bq-carte:hover .bq-carte__servi { opacity: 1; } }
+.bq-carte__nom { margin-top: 18px; font-family: var(--f-titre); font-weight: 600; font-size: clamp(1.4rem, 1.65vw, 1.75rem); line-height: 1.08; text-wrap: balance; }
+.bq-carte__nom a { transition: color .25s; }
+.bq-carte:hover .bq-carte__nom a { color: var(--rouge); }
+.bq-carte__ligne { margin-top: 5px; font-size: 15.5px; line-height: 1.45; }
+.bq-carte__detail { margin: 6px 0 14px; font-size: 14px; line-height: 1.5; color: var(--gris); }
+.bq-carte__detail:empty { display: none; }
+.bq-carte__garde::before { content: '· '; }
+.bq-carte__garde:first-child:last-child::before { content: '· '; }
+.bq-carte__achat { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--ligne); }
+.bq-prix { font-family: var(--f-titre); font-weight: 600; font-size: 1.5rem; line-height: 1; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.bq-prix i { font-weight: 500; font-size: 1.1rem; }
+.bq-ajout { min-height: 44px; padding: 3px 18px 0; border: 1px solid var(--encre); font-size: 14.5px; font-weight: 600; transition: background-color .25s, color .25s, border-color .25s; }
+.bq-ajout:hover { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+.bq-ajout:active { background: var(--rouge-sombre); }
+
+/* cinq foies gras, une seule rangée */
+@media (min-width: 1101px) {
+  body:not(.bq-cherche) #foie-gras .bq-grille { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(12px, 1.3vw, 22px); }
+  #foie-gras .bq-ajout { padding-left: 13px; padding-right: 13px; }
+}
+
+/* les coffrets se regardent en grand */
+.bq-rayon--coffrets .bq-grille { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.bq-rayon--coffrets .bq-carte { grid-column: span 3; }
+.bq-rayon--coffrets .bq-carte:nth-child(-n+3) { grid-column: span 4; }
+.bq-rayon--coffrets .bq-carte__ligne:empty { display: none; }
+.bq-rayon--coffrets .bq-carte__nom { margin-bottom: 14px; }
+.bq-rayon--coffrets .bq-carte__nom:has(+ .bq-carte__ligne:not(:empty)) { margin-bottom: 0; }
+.bq-rayon--coffrets .bq-carte__ligne { margin-bottom: 14px; }
+
+/* ---------- Vous serez combien ? ---------- */
+.bq-convives { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: stretch; margin-bottom: clamp(72px, 8vw, 128px); background: var(--encre); color: var(--blanc); }
+.bq-convives__texte { padding: clamp(48px, 6vw, 104px) clamp(24px, 5vw, 88px) clamp(48px, 6vw, 104px) max(var(--gouttiere), 6vw); }
+.bq-convives__aide { margin-top: 16px; font-size: 17px; color: rgba(255, 255, 255, .84); }
+.bq-convives__choix { display: flex; flex-wrap: wrap; gap: 10px; margin: 34px 0 36px; }
+.bq-convive {
+  width: clamp(56px, 5.4vw, 76px); aspect-ratio: 1; border: 1px solid rgba(255, 255, 255, .42); border-radius: 50%;
+  font-family: var(--f-titre); font-weight: 500; font-size: clamp(1.6rem, 2vw, 2.1rem); line-height: 1; font-variant-numeric: lining-nums;
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+.bq-convive:hover { border-color: var(--blanc); }
+.bq-convive[aria-pressed="true"] { background: var(--blanc); border-color: var(--blanc); color: var(--encre); }
+.bq-convives__nom { font-family: var(--f-titre); font-weight: 500; font-size: clamp(1.6rem, 2.1vw, 2.2rem); line-height: 1.12; }
+.bq-convives__mot { margin: 8px 0 28px; font-size: 16.5px; color: rgba(255, 255, 255, .88); font-variant-numeric: tabular-nums; }
+.bq-convives .bouton--rouge:hover { background: var(--blanc); color: var(--encre); }
+.bq-convives__photo { position: relative; min-height: 420px; background: #EFE7DC; }
+.bq-convives__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .18s; }
+.bq-convives__photo img.is-change { opacity: 0; }
+.bq-convives :focus-visible { outline-color: var(--or); }
+
+/* ---------- Livraison et conseil ---------- */
+.bq-service { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 72px); padding: clamp(48px, 5vw, 80px) var(--gouttiere); border-top: 1px solid var(--ligne); }
+.bq-service h2 { font-family: var(--f-titre); font-weight: 500; font-size: 1.75rem; line-height: 1.1; }
+.bq-service p { max-width: 40ch; margin-top: 10px; line-height: 1.65; }
+.bq-service a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.bq-service a:hover { color: var(--rouge); }
+
+/* ---------- La fiche ---------- */
+.bq-fiche { width: min(1180px, calc(100vw - 48px)); max-width: none; height: min(760px, calc(100dvh - 48px)); max-height: none; margin: auto; padding: 0; border: 0; background: var(--blanc); color: var(--encre); overflow: hidden; }
+.bq-fiche[open] { animation: bq-monte .38s var(--douce); }
+@keyframes bq-monte { from { opacity: 0; transform: translateY(22px); } }
+.bq-fiche__fermer { position: absolute; z-index: 3; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; background: var(--blanc); transition: color .3s; }
+.bq-fiche__fermer:hover { color: var(--rouge); }
+.bq-fiche__fermer svg { width: 20px; height: 20px; }
+.bq-fiche__grille { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); height: 100%; }
+.bq-fiche__photos { position: relative; min-height: 0; background: #EFE7DC; }
+.bq-fiche__photo { position: absolute; inset: 0; }
+.bq-fiche__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--douce); }
+.bq-fiche__photo img.is-vue { opacity: 1; }
+.bq-fiche__vues { position: absolute; left: 20px; bottom: 20px; display: flex; gap: 10px; }
+.bq-fiche__vues button { width: 72px; height: 72px; border: 2px solid var(--blanc); overflow: hidden; }
+.bq-fiche__vues button[aria-pressed="true"] { border-color: var(--rouge); }
+.bq-fiche__vues img { width: 100%; height: 100%; object-fit: cover; }
+.bq-fiche__texte { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: clamp(32px, 4vw, 56px) clamp(24px, 3.4vw, 52px) 40px; }
+.bq-fiche__nom { padding-right: 40px; font-family: var(--f-titre); font-weight: 500; font-size: clamp(2.2rem, 3vw, 3.1rem); line-height: 1; letter-spacing: -.01em; text-wrap: balance; }
+.bq-fiche__nom:focus { outline: none; }
+.bq-fiche__ligne { margin-top: 10px; font-size: 17px; line-height: 1.45; }
+.bq-fiche__format { margin-top: 20px; font-weight: 600; }
+.bq-choix { min-width: 0; margin: 26px 0 0; padding: 0; border: 0; }
+.bq-choix legend { padding: 0; margin-bottom: 10px; font-size: 14px; color: var(--gris); }
+.bq-choix > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.bq-choix label { position: relative; cursor: pointer; }
+.bq-choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bq-choix span { display: flex; align-items: center; min-height: 44px; padding: 7px 14px 4px; border: 1px solid var(--ligne); font-size: 15px; line-height: 1.25; transition: border-color .2s, background-color .2s, color .2s; }
+.bq-choix label:hover span { border-color: var(--encre); }
+.bq-choix input:checked + span { background: var(--encre); border-color: var(--encre); color: var(--blanc); }
+.bq-choix input:focus-visible + span { outline: 2px solid var(--encre); outline-offset: 3px; }
+.bq-choix--formats > div { flex-direction: column; gap: 0; border-top: 1px solid var(--ligne); }
+.bq-choix--formats span { justify-content: space-between; gap: 16px; min-height: 46px; padding: 4px 12px 1px; border: 0; border-bottom: 1px solid var(--ligne); }
+.bq-choix--formats b { font-family: var(--f-titre); font-weight: 600; font-size: 1.25rem; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.bq-choix--formats label:hover span { background: var(--creme, #F4EEE5); }
+.bq-choix--formats input:checked + span { background: var(--encre); }
+.bq-fiche__achat { display: flex; gap: 12px; margin: 26px 0 30px; }
+.bq-fiche__achat .pn-qte button { width: 44px; height: 54px; }
+.bq-fiche__achat .bouton { flex: 1; min-height: 56px; padding-left: 14px; padding-right: 14px; letter-spacing: .12em; font-size: 13px; font-variant-numeric: tabular-nums; }
+.bq-fiche__achat .bouton:disabled { background: #6B6B6B; cursor: default; }
+.bq-fiche__description { font-size: 16px; line-height: 1.68; }
+.bq-fiche__description p + p { margin-top: 8px; }
+.bq-fiche__description + .bq-fiche__description { margin-top: 8px; }
+.bq-fiche__description a { text-decoration: underline; text-underline-offset: 3px; }
+.bq-fiche details { border-top: 1px solid var(--ligne); }
+.bq-fiche__description + details { margin-top: 26px; }
+.bq-fiche details:last-child { border-bottom: 1px solid var(--ligne); }
+.bq-fiche summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding-top: 3px; cursor: pointer; font-weight: 600; list-style: none; }
+.bq-fiche summary::-webkit-details-marker { display: none; }
+.bq-fiche summary::after { content: '+'; font-size: 20px; font-weight: 400; }
+.bq-fiche details[open] summary::after { content: '−'; }
+.bq-fiche details p { padding-bottom: 14px; font-size: 15px; line-height: 1.6; }
+
+/* ---------- Adaptations ---------- */
+@media (max-width: 1100px) {
+  .bq-grille { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bq-rayon--coffrets .bq-carte, .bq-rayon--coffrets .bq-carte:nth-child(-n+3) { grid-column: span 4; }
+  .bq-recherche { flex-basis: 190px; }
+}
+@media (max-width: 900px) {
+  .page-bq { --collant: 64px; }
+  .bq-ouverture { display: block; min-height: 0; background: var(--encre); }
+  .bq-ouverture__photo { position: static; width: 100%; height: auto; aspect-ratio: 5 / 4; object-position: 22% 60%; }
+  .bq-ouverture::after { content: none; }
+  .bq-ouverture__texte { width: auto; padding: 32px var(--gouttiere) 40px; }
+  .bq-ouverture__chapo { margin-top: 16px; font-size: 17px; }
+  .bq-ouverture__actions { margin-top: 26px; }
+  .bq-barre { display: block; padding: 0; }
+  .bq-barre__nav { gap: 24px; padding: 0 var(--gouttiere); }
+  .bq-barre__nav a { min-height: 50px; font-size: 16px; }
+  .bq-recherche { margin: 0 var(--gouttiere); border-top: 1px solid #ECECEC; }
+  .bq-rayon { scroll-margin-top: calc(var(--collant) + 95px); }
+  .bq-scene, .bq-rayon--inverse .bq-scene { grid-template-columns: minmax(0, 1fr); }
+  .bq-rayon--inverse .bq-scene__photo { order: 0; }
+  .bq-scene__photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .bq-scene__texte { gap: 26px; padding: 32px var(--gouttiere) 36px; }
+  .bq-scene__phrase { margin-top: -10px; }
+  .bq-convives { grid-template-columns: minmax(0, 1fr); }
+  .bq-convives__texte { padding: 48px var(--gouttiere); }
+  .bq-convives__choix { flex-wrap: nowrap; gap: 8px; }
+  .bq-convive { flex: 0 1 60px; width: auto; min-width: 0; }
+  .bq-convives__photo { min-height: 0; aspect-ratio: 5 / 4; order: -1; }
+  .bq-service { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 760px) {
+  .bq-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 14px; }
+  .bq-rayon--coffrets .bq-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bq-rayon--coffrets .bq-carte, .bq-rayon--coffrets .bq-carte:nth-child(-n+3) { grid-column: span 1; }
+  .bq-rayon--coffrets .bq-carte:first-child, #foie-gras .bq-carte:first-child { grid-column: 1 / -1; }
+  .bq-carte__nom { margin-top: 12px; font-size: 1.35rem; }
+  .bq-carte__ligne { font-size: 15px; }
+  .bq-carte__detail { font-size: 13.5px; }
+  .bq-carte__achat { flex-direction: column; align-items: stretch; gap: 12px; }
+  .bq-fiche { width: 100vw; height: 100dvh; }
+  .bq-fiche[open] { overflow-y: auto; }
+  .bq-fiche__fermer { position: fixed; }
+  .bq-fiche__grille { display: block; height: auto; }
+  .bq-fiche__photos { aspect-ratio: 1 / .92; }
+  .bq-fiche__vues { left: 14px; bottom: 14px; }
+  .bq-fiche__vues button { width: 58px; height: 58px; }
+  .bq-fiche__texte { overflow: visible; padding: 26px var(--gouttiere) 40px; }
+  .bq-fiche__nom { padding-right: 0; }
+  .bq-fiche__achat { position: sticky; bottom: 0; z-index: 2; margin: 20px calc(-1 * var(--gouttiere)) 20px; padding: 12px var(--gouttiere) max(12px, env(safe-area-inset-bottom)); background: var(--blanc); border-top: 1px solid var(--ligne); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bq-fiche[open] { animation: none; }
+  .bq-carte__servi, .bq-fiche__photo img, .bq-convives__photo img { transition: none; }
+}
