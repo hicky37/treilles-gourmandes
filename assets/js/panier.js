@@ -6,7 +6,7 @@
   'use strict';
 
   var PASSERELLE = window.LTG_PASSERELLE || {
-    active: false,
+    active: true,
     adresse: 'https://treilles-gourmand.odoo.com/commande-treilles',
     boutique: 'https://treilles-gourmand.odoo.com/shop'
   };
