@@ -62,9 +62,12 @@
     var coffret = etat.fid.indexOf('coffret') === 0;
     boite.querySelector('[data-details]').innerHTML =
       (r.d ? '<div class="bq-fiche__description">' + texteEnParagraphes(r.d) + '</div>' : '') +
-      (coffret ? '<div class="bq-fiche__description"><p>Pour connaître la composition du moment, la Maison vous répond au <a href="tel:+33241958282">02&nbsp;41&nbsp;95&nbsp;82&nbsp;82</a>.</p></div>' : '') +
+      (r.dans ? '<div class="bq-fiche__description bq-fiche__dedans"><h3>Dans le coffret</h3><p>' + ech(r.dans) + '</p></div>' : '') +
+      (coffret && !r.dans ? '<div class="bq-fiche__description"><p>Pour connaître la composition du moment, la Maison vous répond au <a href="tel:+33241958282">02&nbsp;41&nbsp;95&nbsp;82&nbsp;82</a>.</p></div>' : '') +
+      (r.co ? '<details open><summary>Nos conseils</summary>' + texteEnParagraphes(r.co) + '</details>' : '') +
       (r.ing ? '<details><summary>Ingrédients</summary>' + texteEnParagraphes(r.ing) + '</details>' : '') +
       (r.c ? '<details><summary>Conservation</summary>' + texteEnParagraphes(r.c) + '</details>' : '') +
+      (r.n100 ? '<details><summary>Valeurs nutritionnelles, pour 100 g</summary><dl class="bq-fiche__valeurs">' + r.n100.map(function (x) { return '<div' + (x[0].indexOf('dont') === 0 ? ' class="est-dont"' : '') + '><dt>' + ech(x[0]) + '</dt><dd>' + ech(x[1]) + '</dd></div>'; }).join('') + '</dl></details>' : '') +
       (d.frais ? '<details><summary>Livraison du frais</summary><p>Ce produit voyage en Chronofresh, livré du mardi au vendredi entre 8 h et 14 h.</p></details>' : '');
     dessinerFormat();
   }
@@ -127,7 +130,7 @@
       ouvrirFiche(f.getAttribute('data-fiche'), Number(f.getAttribute('data-format')) || null);
     }
   });
-  function depuisAdresse() { var h = decodeURIComponent(location.hash.slice(1)); if (Object.prototype.hasOwnProperty.call(D, h)) ouvrirFiche(h); }
+  function depuisAdresse() { var h = decodeURIComponent(location.hash.slice(1)), x = h.split('/'); if (x.length === 2 && filtrer(x[0], x[1], true)) return; if (Object.prototype.hasOwnProperty.call(D, h)) ouvrirFiche(h); }
   window.addEventListener('hashchange', depuisAdresse);
 
   /* ---------- Vous serez combien ? ---------- */
@@ -155,33 +158,112 @@
     });
   }
 
-  /* ---------- Recherche ---------- */
+  /* ---------- Recherche et filtres ---------- */
   var plat = function (s) { return s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' '); };
+  var liste = function (el, q) { return Array.prototype.slice.call(el.querySelectorAll(q)); };
   var champ = document.getElementById('bq-q'), res = document.querySelector('[data-resultat]');
-  var cartes = Array.prototype.map.call(document.querySelectorAll('[data-cherche]'), function (c) { return { el: c, t: plat(c.getAttribute('data-cherche')) }; });
-  function chercher() {
-    var mots = plat(champ.value).split(/\s+/).filter(Boolean), n = 0;
-    cartes.forEach(function (c) {
-      var ok = mots.every(function (m) { return c.t.indexOf(m) > -1; });
-      c.el.hidden = !ok; if (ok) n++;
-    });
+  var rayons = liste(document, '[data-rayon]').map(function (r) {
+    return {
+      el: r, id: r.id, filtre: '', grille: r.querySelector('[data-grille]'), demande: r.querySelector('[data-demande]'),
+      boutons: liste(r, '[data-filtre]'), sous: liste(r, '[data-sous]'), dit: r.querySelector('[data-filtres-dit]'),
+      lignes: liste(r, '[data-cherche]').map(function (c) {
+        return { el: c, genre: c.getAttribute('data-genre'), f: c.getAttribute('data-f').split(' '), t: plat(c.getAttribute('data-cherche')) };
+      })
+    };
+  });
+
+  // Sans filtre : une carte par produit. Avec un filtre ou une recherche : une carte par recette.
+  function afficher() {
+    var mots = plat(champ.value).split(/\s+/).filter(Boolean), total = 0;
     document.body.classList.toggle('bq-cherche', mots.length > 0);
-    document.querySelectorAll('[data-rayon]').forEach(function (r) { r.hidden = mots.length > 0 && !r.querySelector('[data-cherche]:not([hidden])'); });
+    rayons.forEach(function (r) {
+      var carte = 0, tel = 0;
+      r.lignes.forEach(function (l) {
+        var ok = mots.length ? l.genre !== 'groupe' && mots.every(function (m) { return l.t.indexOf(m) > -1; })
+          : r.filtre ? l.genre !== 'groupe' && l.f.indexOf(r.filtre) > -1
+          : l.genre !== 'recette';
+        l.el.hidden = !ok;
+        if (ok) { if (l.genre) carte++; else tel++; }
+      });
+      r.nombre = carte + tel;
+      total += r.nombre;
+      r.grille.hidden = !carte;
+      if (r.demande) r.demande.hidden = !tel;
+      r.el.hidden = mots.length > 0 && !r.nombre;
+      r.el.classList.toggle('is-filtre', !mots.length && !!r.filtre);
+    });
     res.hidden = !mots.length;
-    if (mots.length) res.textContent = n ? n + (n > 1 ? ' produits pour « ' : ' produit pour « ') + champ.value.trim() + ' »'
-      : 'Rien à ce nom. Essayez « foie gras », « terrine » ou « coffret ».';
+    if (mots.length) res.textContent = total ? total + (total > 1 ? ' produits pour « ' : ' produit pour « ') + champ.value.trim() + ' »'
+      : 'Rien à ce nom. Essayez « foie gras », « sanglier » ou « coffret ».';
   }
+
+  function filtrer(id, cle, aller) {
+    var r = rayons.filter(function (x) { return x.id === id; })[0];
+    var b = r && r.boutons.filter(function (x) { return x.getAttribute('data-filtre') === cle; })[0];
+    if (!b) return false;
+    r.filtre = cle;
+    if (champ.value) champ.value = '';
+    var parent = b.parentNode.getAttribute('data-sous');
+    r.boutons.forEach(function (x) {
+      var c = x.getAttribute('data-filtre');
+      x.setAttribute('aria-pressed', c === cle);
+      x.classList.toggle('is-parent', !!parent && c === parent);
+    });
+    r.sous.forEach(function (s) { var p = s.getAttribute('data-sous'); s.hidden = p !== cle && p !== parent; });
+    afficher();
+    r.dit.textContent = r.nombre + (r.nombre > 1 ? ' produits' : ' produit');
+    history.replaceState(null, '', cle ? '#' + id + '/' + cle : location.pathname + location.search);
+    if (aller) {
+      r.el.querySelector('[data-filtres]').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      b.focus({ preventScroll: true });
+    }
+    return true;
+  }
+  rayons.forEach(function (r) {
+    r.boutons.forEach(function (b) { b.addEventListener('click', function () { filtrer(r.id, b.getAttribute('data-filtre')); }); });
+  });
+
   champ.addEventListener('input', function () {
-    chercher();
+    afficher();
     // la barre est collante : son offsetTop suit le défilement, on part donc du bas de l'ouverture
     var o = document.querySelector('.bq-ouverture'), haut = o.offsetTop + o.offsetHeight - 70;
     if (window.scrollY > haut) window.scrollTo({ top: haut, behavior: 'instant' });
   });
-  document.querySelector('[data-recherche]').addEventListener('submit', function (e) { e.preventDefault(); chercher(); champ.blur(); });
-  if (champ.value) chercher();
+  document.querySelector('[data-recherche]').addEventListener('submit', function (e) { e.preventDefault(); afficher(); champ.blur(); });
+  if (champ.value) afficher();
+
+  /* ---------- Au survol d'un rayon : ce qu'il contient ---------- */
+  var onglets = liste(document, '[data-onglet]'), ouvert = null, minuterie;
+  function montrer(o) {
+    clearTimeout(minuterie);
+    if (ouvert && ouvert !== o) ouvert.classList.remove('is-ouvert');
+    ouvert = o;
+    if (o) o.classList.add('is-ouvert');
+  }
+  onglets.forEach(function (o) {
+    var lien = o.querySelector('a');
+    o.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(minuterie);
+      minuterie = setTimeout(function () { montrer(o); }, ouvert ? 60 : 140);
+    });
+    o.addEventListener('pointerleave', function () { clearTimeout(minuterie); minuterie = setTimeout(function () { montrer(null); }, 220); });
+    o.addEventListener('click', function (e) {
+      var va = e.target.closest('[data-va]');
+      if (va) { e.preventDefault(); var x = va.getAttribute('data-va').split('/'); filtrer(x[0], x[1], true); }
+      if (e.target.closest('a')) montrer(null);
+      // le rayon lui-même : on le montre en entier
+      if (e.target.closest('a') === lien) filtrer(lien.getAttribute('href').slice(1), '');
+    });
+    o.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' && document.activeElement === lien) { e.preventDefault(); montrer(o); setTimeout(function () { o.querySelector('[data-panneau] a').focus(); }, 30); }
+      if (e.key === 'Escape' && ouvert === o) { montrer(null); lien.focus(); }
+    });
+    o.addEventListener('focusout', function (e) { if (ouvert === o && e.relatedTarget && !o.contains(e.relatedTarget)) montrer(null); });
+  });
 
   /* ---------- Le rayon où l'on se trouve ---------- */
-  var liens = document.querySelectorAll('.bq-barre__nav a');
+  var liens = document.querySelectorAll('[data-onglet] > a');
   if ('IntersectionObserver' in window) {
     var obs = new IntersectionObserver(function (es) {
       es.forEach(function (x) {
@@ -190,7 +272,7 @@
           var ici = a.getAttribute('href') === '#' + x.target.id;
           if (ici) {
             a.setAttribute('aria-current', 'true');
-            var nav = a.parentNode;
+            var nav = a.closest('nav');
             nav.scrollTo({ left: a.offsetLeft - nav.offsetLeft - 24, behavior: 'smooth' });
           } else a.removeAttribute('aria-current');
         });

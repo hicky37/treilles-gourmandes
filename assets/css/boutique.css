@@ -24,10 +24,10 @@
 }
 .bq-barre__nav { display: flex; gap: clamp(18px, 2.4vw, 40px); overflow-x: auto; scrollbar-width: none; }
 .bq-barre__nav::-webkit-scrollbar { display: none; }
-.bq-barre__nav a { display: flex; align-items: center; min-height: 58px; padding-top: 3px; white-space: nowrap; font-size: 15px; box-shadow: inset 0 0 0 var(--rouge); transition: color .25s, box-shadow .25s; }
-.bq-barre__nav a:hover { color: var(--rouge); }
-.bq-barre__nav a[aria-current] { box-shadow: inset 0 -2px 0 var(--rouge); }
-.bq-barre__nav a:focus-visible { outline-offset: -3px; }
+.bq-onglet > a { display: flex; align-items: center; min-height: 58px; padding-top: 3px; white-space: nowrap; font-size: 15px; box-shadow: inset 0 0 0 var(--rouge); transition: color .25s, box-shadow .25s; }
+.bq-onglet > a:hover { color: var(--rouge); }
+.bq-onglet > a[aria-current] { box-shadow: inset 0 -2px 0 var(--rouge); }
+.bq-onglet > a:focus-visible { outline-offset: -3px; }
 .bq-recherche { position: relative; flex: 0 0 236px; display: flex; align-items: center; }
 .bq-recherche svg { position: absolute; left: 2px; width: 19px; height: 19px; pointer-events: none; }
 .bq-recherche input { width: 100%; height: 44px; padding: 3px 0 0 32px; border: 0; background: none; font: 400 16px var(--f-texte); color: var(--encre); }
@@ -79,9 +79,54 @@
 .bq-ajout:hover { background: var(--rouge); border-color: var(--rouge); color: #fff; }
 .bq-ajout:active { background: var(--rouge-sombre); }
 
+/* ---------- Au survol d'un rayon : ce qu'il contient ---------- */
+/* ni la barre des rayons ni l'onglet ne sont positionnés : le panneau se cale sur toute la largeur de .bq-barre */
+.bq-panneau {
+  position: absolute; z-index: 1; top: 100%; left: 0; right: 0; max-height: calc(100vh - var(--collant) - 90px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--blanc); border-bottom: 1px solid var(--ligne); box-shadow: 0 24px 40px -28px rgba(33, 41, 52, .45);
+  visibility: hidden; opacity: 0; transition: opacity .16s, visibility 0s .16s;
+}
+.bq-onglet.is-ouvert .bq-panneau { visibility: visible; opacity: 1; transition: opacity .24s var(--douce); }
+.bq-onglet.is-ouvert > a { color: var(--rouge); }
+.bq-panneau__dedans { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(24px, 3vw, 56px); max-width: 1640px; padding: 34px var(--gouttiere) 40px; }
+.bq-panneau a { transition: color .2s; }
+.bq-panneau a:hover { color: var(--rouge); }
+.bq-panneau__titre { display: block; padding-bottom: 8px; font-family: var(--f-titre); font-weight: 600; font-size: 1.5rem; line-height: 1.1; }
+.bq-panneau li { font-size: 15px; line-height: 1.4; }
+.bq-panneau li > a, .bq-panneau li > span:only-child { display: block; padding: 6px 0; }
+.bq-panneau__tel a { color: var(--gris); }
+.bq-panneau__sous { font-weight: 600; }
+.bq-panneau__sous + span { display: block; margin-top: -4px; padding-bottom: 6px; color: var(--gris); }
+
+/* ---------- Les filtres d'un rayon ---------- */
+.bq-filtres { max-width: calc(1640px + 2 * var(--gouttiere)); margin: clamp(26px, 2.6vw, 40px) auto 0; padding: 0 var(--gouttiere); scroll-margin-top: calc(var(--collant) + 82px); }
+.bq-filtres__rang, .bq-filtres__sous { display: flex; flex-wrap: wrap; gap: 8px; }
+.bq-filtres__sous { margin-top: 8px; }
+.bq-filtres button { min-height: 44px; padding: 4px 16px 1px; border: 1px solid var(--ligne); font-size: 15px; line-height: 1.2; touch-action: manipulation; transition: background-color .2s, color .2s, border-color .2s; }
+.bq-filtres button:hover, .bq-filtres button.is-parent { border-color: var(--encre); }
+.bq-filtres button[aria-pressed="true"] { background: var(--encre); border-color: var(--encre); color: var(--blanc); }
+.bq-filtres__nb { margin-left: 7px; font-family: var(--f-texte); font-weight: 400; font-size: 13px; color: var(--gris); font-variant-numeric: tabular-nums; }
+[aria-pressed="true"] > .bq-filtres__nb { color: inherit; }
+.bq-filtres + .bq-grille { margin-top: clamp(26px, 2.4vw, 38px); }
+.bq-cherche .bq-filtres { display: none; }
+
+/* ---------- Aussi à la Maison : par téléphone ---------- */
+.bq-demande { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 28px clamp(28px, 5vw, 88px); max-width: calc(1640px + 2 * var(--gouttiere)); margin: clamp(44px, 4.6vw, 76px) auto 0; padding: 0 var(--gouttiere); }
+.bq-demande h3 { font-family: var(--f-titre); font-weight: 500; font-size: clamp(1.8rem, 2.3vw, 2.4rem); line-height: 1.05; }
+.bq-demande__texte p { max-width: 32ch; margin-top: 12px; line-height: 1.6; }
+.bq-demande__texte a { white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.bq-demande__texte a:hover { color: var(--rouge); }
+.bq-demande ul { border-top: 1px solid var(--ligne); }
+.bq-demande li { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; align-items: baseline; gap: 4px 24px; padding: 13px 0 10px; border-bottom: 1px solid var(--ligne); }
+.bq-demande__nom { font-family: var(--f-titre); font-weight: 600; font-size: 1.3rem; line-height: 1.15; }
+.bq-demande__format { font-size: 15px; line-height: 1.4; color: var(--gris); }
+.bq-demande .bq-prix { min-width: 7.4em; font-size: 1.3rem; text-align: right; }
+.bq-demande .bq-prix small { font: 400 13px var(--f-texte); color: var(--gris); }
+.bq-cherche .bq-demande { margin-top: 32px; margin-bottom: 72px; }
+
 /* cinq foies gras, une seule rangée */
 @media (min-width: 1101px) {
-  body:not(.bq-cherche) #foie-gras .bq-grille { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(12px, 1.3vw, 22px); }
+  body:not(.bq-cherche) #foie-gras:not(.is-filtre) .bq-grille { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(12px, 1.3vw, 22px); }
   #foie-gras .bq-ajout { padding-left: 13px; padding-right: 13px; }
 }
 
@@ -89,6 +134,7 @@
 .bq-rayon--coffrets .bq-grille { grid-template-columns: repeat(12, minmax(0, 1fr)); }
 .bq-rayon--coffrets .bq-carte { grid-column: span 3; }
 .bq-rayon--coffrets .bq-carte:nth-child(-n+3) { grid-column: span 4; }
+.bq-rayon--coffrets.is-filtre .bq-carte.bq-carte { grid-column: span 4; }
 .bq-rayon--coffrets .bq-carte__ligne:empty { display: none; }
 .bq-rayon--coffrets .bq-carte__nom { margin-bottom: 14px; }
 .bq-rayon--coffrets .bq-carte__nom:has(+ .bq-carte__ligne:not(:empty)) { margin-bottom: 0; }
@@ -173,7 +219,13 @@
 .bq-fiche details[open] summary::after { content: '−'; }
 .bq-fiche details p { padding-bottom: 14px; font-size: 15px; line-height: 1.6; }
 
+.bq-fiche__dedans h3 { font-family: var(--f-titre); font-weight: 600; font-size: 1.45rem; line-height: 1.2; }
+.bq-fiche__valeurs { padding-bottom: 16px; font-size: 15px; }
+.bq-fiche__valeurs > div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0 4px; font-variant-numeric: tabular-nums; }
+.bq-fiche__valeurs .est-dont { padding-left: 16px; color: var(--gris); }
+
 /* ---------- Adaptations ---------- */
+@media (max-width: 1180px) { .page-bq { --collant: 64px; } }
 @media (max-width: 1100px) {
   .bq-grille { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bq-rayon--coffrets .bq-carte, .bq-rayon--coffrets .bq-carte:nth-child(-n+3) { grid-column: span 4; }
@@ -189,7 +241,10 @@
   .bq-ouverture__actions { margin-top: 26px; }
   .bq-barre { display: block; padding: 0; }
   .bq-barre__nav { gap: 24px; padding: 0 var(--gouttiere); }
-  .bq-barre__nav a { min-height: 50px; font-size: 16px; }
+  .bq-onglet > a { min-height: 50px; font-size: 16px; }
+  .bq-panneau { display: none; }
+  .bq-filtres { scroll-margin-top: calc(var(--collant) + 112px); }
+  .bq-demande { grid-template-columns: minmax(0, 1fr); }
   .bq-recherche { margin: 0 var(--gouttiere); border-top: 1px solid #ECECEC; }
   .bq-rayon { scroll-margin-top: calc(var(--collant) + 95px); }
   .bq-scene, .bq-rayon--inverse .bq-scene { grid-template-columns: minmax(0, 1fr); }
@@ -209,6 +264,11 @@
   .bq-rayon--coffrets .bq-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bq-rayon--coffrets .bq-carte, .bq-rayon--coffrets .bq-carte:nth-child(-n+3) { grid-column: span 1; }
   .bq-rayon--coffrets .bq-carte:first-child, #foie-gras .bq-carte:first-child { grid-column: 1 / -1; }
+  .bq-rayon--coffrets.is-filtre .bq-carte.bq-carte { grid-column: span 1; }
+  .bq-filtres button { padding: 4px 13px 1px; }
+  .bq-demande li { grid-template-columns: minmax(0, 1fr) auto; }
+  .bq-demande__format { grid-row: 2; }
+  .bq-demande .bq-prix { min-width: 0; }
   .bq-carte__nom { margin-top: 12px; font-size: 1.35rem; }
   .bq-carte__ligne { font-size: 15px; }
   .bq-carte__detail { font-size: 13.5px; }
@@ -226,5 +286,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .bq-fiche[open] { animation: none; }
+  .page-bq .bq-panneau, .page-bq .bq-panneau * { transition: none !important; }
   .bq-carte__servi, .bq-fiche__photo img, .bq-convives__photo img { transition: none; }
 }
